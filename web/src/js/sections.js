@@ -483,14 +483,7 @@
   // 4. #docs — business
   // =====================================================================
   (function biz() {
-    // stat cards count up; the loop draws itself; the roadmap fills up to "now"
-    qa("#docs .why-n").forEach((n) => {
-      const to = +n.dataset.to, pre = n.dataset.pre || "", suf = n.dataset.suf || "";
-      const fmt = (v) => pre + (n.dataset.sep ? Math.round(v).toLocaleString("en-US") : Math.round(v)) + suf;
-      if (reduce) { n.textContent = fmt(to); return; }
-      n.textContent = fmt(0);
-      onView(n, () => tween(n, 0, to, fmt, 1400));
-    });
-    ["#loop", "#road"].forEach((sel) => { const n = $(sel); if (n) { if (reduce) n.classList.add("in"); else onView(n, () => n.classList.add("in")); } });
+    const bz = $("#bz");
+    if (bz) { if (reduce) bz.classList.add("in"); else onView(bz, () => bz.classList.add("in")); }
   })();
 })();

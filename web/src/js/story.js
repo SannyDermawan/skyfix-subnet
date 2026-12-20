@@ -465,8 +465,8 @@
     const sum = live.summary || {};
     const med = uids.filter((u) => sum[u] && sum[u].median_error_m != null).map((u, i) => ({ u, m: sum[u].median_error_m, i }));
     const medDots = med.map((x) => `<circle cx="${X(Math.min(300, x.m))}" cy="${Y(f(x.m))}" r="5" fill="${hex(x.u, x.i)}" stroke="#000" stroke-width="2"><title>${S.esc(mname(x.u))}: median ${fmtE(x.m)}</title></circle>`).join("");
-    svg.innerHTML = `<defs><linearGradient id="stCurveFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5ec8b8" stop-opacity=".28"/><stop offset="1" stop-color="#5ec8b8" stop-opacity="0"/></linearGradient>
-      <linearGradient id="stCurveLine" x1="0" x2="1"><stop offset="0" stop-color="#8fe0d3"/><stop offset=".5" stop-color="#7aa7ff"/><stop offset="1" stop-color="#e57d6b"/></linearGradient></defs>
+    svg.innerHTML = `<defs><linearGradient id="stCurveFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00e0b8" stop-opacity=".28"/><stop offset="1" stop-color="#00e0b8" stop-opacity="0"/></linearGradient>
+      <linearGradient id="stCurveLine" x1="0" x2="1"><stop offset="0" stop-color="#3df5d2"/><stop offset=".5" stop-color="#3d8bff"/><stop offset="1" stop-color="#ff4d5e"/></linearGradient></defs>
       ${grid}${xt}<text x="502" y="16" text-anchor="end">score</text>
       <path d="${d}L${X(300)} ${Y(0)}L${X(0)} ${Y(0)}Z" fill="url(#stCurveFill)"/>
       <path class="st-curve-line" d="${d}" fill="none" stroke="url(#stCurveLine)" stroke-width="2.5" stroke-linecap="round"/>

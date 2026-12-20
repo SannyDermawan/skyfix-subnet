@@ -92,7 +92,7 @@
 /* in the bar it is agenteco's round icon-only GitHub button; the sheet shows icon + label */
 .nb-right > .nb-gh { width: 36px; padding: 0; justify-content: center; }
 .nb-right > .nb-gh .nb-gh-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.nb-gh:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, .25); background: rgba(22, 24, 30, .75); box-shadow: 0 0 22px rgba(122, 167, 255, .28); }
+.nb-gh:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, .25); background: rgba(22, 24, 30, .75); box-shadow: 0 0 22px rgba(61, 139, 255, .28); }
 
 .nb-cta {
   display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 6px 0 16px;
@@ -101,7 +101,7 @@
   transition: transform .2s var(--ease), filter .2s var(--ease), box-shadow .2s var(--ease);
 }
 .nb-cta-arrow { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #08090d; color: var(--nb-ink); transition: transform .2s var(--ease); }
-.nb-cta:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 0 24px rgba(122, 167, 255, .4); }
+.nb-cta:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 0 24px rgba(61, 139, 255, .4); }
 .nb-cta:hover .nb-cta-arrow { transform: translateX(2px); }
 .nb-cta-short, .nb-pend { display: none; }
 /* explorer URL not known yet: core.js sets aria-disabled; show a muted pill with a "pending" hint */
@@ -114,9 +114,9 @@
 .nb-cta[aria-disabled="true"] .nb-pend {
   display: inline-flex; align-items: center; gap: 5px; height: 21px; padding: 0 8px; border-radius: 999px;
   font-size: 11px; font-weight: 500; letter-spacing: .02em; color: #d9c49b;
-  background: rgba(232, 180, 90, .1); border: 1px solid rgba(232, 180, 90, .22);
+  background: rgba(255, 194, 26, .1); border: 1px solid rgba(255, 194, 26, .22);
 }
-.nb-cta[aria-disabled="true"] .nb-pend::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--m2); box-shadow: 0 0 0 2px rgba(232, 180, 90, .2); }
+.nb-cta[aria-disabled="true"] .nb-pend::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--m2); box-shadow: 0 0 0 2px rgba(255, 194, 26, .2); }
 
 /* hamburger (shown below the desktop breakpoint) */
 .nb-burger {

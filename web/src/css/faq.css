@@ -38,8 +38,8 @@
 .ft-logo:hover svg { transform: rotate(90deg); }
 .ft-tag { margin: 14px 0 0; max-width: 340px; color: var(--muted); font-size: 14px; line-height: 1.6; }
 .ft-status { display: inline-flex; align-items: center; gap: 8px; margin: 18px 0 0; padding: 5px 12px 5px 10px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 12.5px; color: #cfcfcf; background: rgba(15,15,15,.7); }
-.ft-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--m2); box-shadow: 0 0 0 3px rgba(232,180,90,.18); animation: ftpulse 2.4s ease-in-out infinite; }
-@keyframes ftpulse { 50% { box-shadow: 0 0 0 6px rgba(232,180,90,.05); } }
+.ft-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--m2); box-shadow: 0 0 0 3px rgba(255,194,26,.18); animation: ftpulse 2.4s ease-in-out infinite; }
+@keyframes ftpulse { 50% { box-shadow: 0 0 0 6px rgba(255,194,26,.05); } }
 .ft-gh { display: flex; width: max-content; align-items: center; gap: 8px; margin-top: 14px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border-strong); background: rgba(255,255,255,.03); text-decoration: none; font-size: 13.5px; transition: background .2s, border-color .2s, transform .2s var(--ease); }
 .ft-gh:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.3); transform: translateY(-1px); }
 .ft-col { display: flex; flex-direction: column; gap: 10px; }

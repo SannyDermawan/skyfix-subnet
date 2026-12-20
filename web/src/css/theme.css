@@ -1,0 +1,37 @@
+/* ---------- sharp theme (loaded last) ----------
+   One committed dark surface, crisp neutral borders, pure white text, vivid accents.
+   No translucent grey gradients, no warm or cream tints on cards. */
+:root { --card: #0b0b0b; --card-2: #141414; --line: #2a2a2a; --line-hi: #4a4a4a; --warm: 255, 110, 20; }
+
+/* every card is the same solid surface */
+.glass, .live, .side-card, .st-stage, .st-card, .faq-item, .faq-item[open]:not(.closing), .sx-more, .st-more,
+.g-score, .tiers li, .loop-node:not(.key), .road, .why, .use, .race-card, .game, .money, .loop-wrap {
+  background: var(--card) !important; border-color: var(--line) !important; }
+.glass::before, .glass::after { display: none !important; }
+.glass:hover, .faq-item:hover, .use:hover, .why:hover { border-color: var(--line-hi) !important; }
+.faq-item[open]:not(.closing) { border-color: var(--line-hi) !important; box-shadow: none !important; }
+.side-card { box-shadow: 0 30px 60px -30px #000; }
+.live { box-shadow: 0 30px 80px -30px #000 !important; }
+
+/* small chips and controls: one step lighter, still solid */
+.chip, .stepper button, .st-chip, .answers li, .sx-btn:not(.primary), .seg, .rico, .use-ico, .mf-node:not(.key),
+.board-stats span, .badge, .ft-status, .ft-gh, .ft-top, .sx-ex, .st-phases li, .nb-gh, .nb-burger {
+  background: var(--card-2) !important; border-color: var(--line) !important; }
+.chip:hover, .stepper button:hover, .st-chip:hover, .sx-btn:not(.primary):hover, .ft-gh:hover, .ft-top:hover, .nb-gh:hover { border-color: var(--line-hi) !important; background: #1c1c1c !important; }
+.chip[aria-pressed="true"] { background: #fff !important; color: #000 !important; border-color: #fff !important; }
+.use-ico { background: var(--card-2) !important; }
+
+/* tracks and bars: solid, not see-through */
+.rtrack, .split-bar, .sf-bar, .g-bar, .mc-w .bar, .sx-txs .wts, .auto-bar, .road-list::before, .st-rail { background: #1f1f1f !important; }
+
+/* nav: solid black pill */
+.nb[data-scrolled="true"] .nb-bar, .nb[data-open="true"] .nb-bar { background-color: #0b0b0b !important; border-color: var(--line) !important; }
+.nb-bar::before { display: none !important; }
+
+/* type: pure white headings, solid grey second line, no gradient text */
+h1, .sx-head h2, .faq-head h2, .why-big, .st-h2, .st-title { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: #fff !important; }
+.sx-head h2 span, .faq-head h2 span, .st-h2 span { background: none !important; color: #7a7a7a !important; -webkit-text-fill-color: #7a7a7a; }
+.sub, .sx-lead, .faq-lead, .st-lead, .loop-t, .why-t, .faq-a p, .money-text, .race-take { color: #c7c7c7 !important; }
+
+/* horizon: a crisp orange rim instead of a beige haze */
+.earth { box-shadow: 0 -24px 90px -40px rgba(var(--warm), .45) !important; }

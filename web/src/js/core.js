@@ -6,7 +6,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const COLORS = ["var(--m1)", "var(--m2)", "var(--m3)", "var(--m4)", "var(--m5)"];
-  const HEX = ["#5ec8b8", "#e8b45a", "#7aa7ff", "#e57d6b", "#a3c779"];
+  const HEX = ["#00e0b8", "#ffc21a", "#3d8bff", "#ff4d5e", "#7cf04a"];
   const fmtM = (m) => (m == null ? "—" : m < 10 ? m.toFixed(1) + " m" : m < 1000 ? Math.round(m) + " m" : (m / 1000).toFixed(2) + " km");
   const pct = (x) => (x == null ? "—" : Math.round(x * 100) + "%");
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
