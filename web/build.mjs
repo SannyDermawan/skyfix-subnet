@@ -49,8 +49,8 @@ const DESC = {
   sift: ["Honest B", "none (honest SIFT + RANSAC)", "—"],
   lazy: ["Lazy", "always answers the map centre", "error in metres: centre is ~300 m off on average"],
   random: ["Random", "uniform random guess", "exp(−e/30) is ~0 for random points"],
-  twin: ["Sybil twin", "same ORB model on two hotkeys", "answers < 0.5 m apart share one score; EMA² halves the pair again"],
-  cheat: ["Source cheater", "downloads the public Mode A source year and matches it", "50% of tasks are Mode B from a year it does not know"],
+  twin: ["Sybil twin", "same ORB model on two hotkeys", "caught wrong together, then every identical answer shares one score"],
+  cheat: ["Source cheater", "downloads the public Mode A source year and matches it", "Mode B uses a secret year; Mode A credit is capped at 1.5x Mode B credit"],
   memo: ["Memoriser", "replays keys of published past tasks", "every task is new (seed = secret + block hash)"],
 };
 const simRaw = readJson(path.join(dataDir, "attack-sim.json"));
@@ -63,7 +63,7 @@ if (simRaw) {
     let short = d[0];
     if (m.strategy === "twin") { twinsSeen.n = (twinsSeen.n || 0) + 1; short = `${d[0]} #${twinsSeen.n}`; }
     miners[u] = { short, role: m.role, attack: d[1], defence: d[2], weight: m.weight, ema: m.ema, stats: m.stats,
-      weight_no_twin_split: m.weight_no_twin_split, weight_mode_a_only: m.weight_mode_a_only, control: m.control_fixed_pool };
+      weight_no_twin_split: m.weight_no_twin_split, weight_mode_a_only: m.weight_mode_a_only, weight_prd_rule: m.weight_prd_rule, control: m.control_fixed_pool };
   }
   const by = (s) => Object.values(simRaw.miners).filter((m) => m.strategy === s);
   const pct = (x) => `${Math.round(x * 100)}%`;
@@ -74,7 +74,7 @@ if (simRaw) {
     facts.push({ big: `${pct(nosplit)} → ${pct(now)}`, text: "Combined weight of the two Sybil twins without the twin split, and with it." });
   }
   const cheat = by("cheat")[0];
-  if (cheat) facts.push({ big: `${pct(cheat.weight_mode_a_only)} → ${pct(cheat.weight)}`, text: "Source cheater's weight if the validator used only public Mode A tasks, and with the secret Mode B mixed in." });
+  if (cheat) facts.push({ big: `${pct(cheat.weight_prd_rule)} → ${pct(cheat.weight)}`, text: `Source cheater's weight under our first rule (50% secret tasks), and under v1.1, where public-task credit is capped by secret-task credit. Public tasks only: ${pct(cheat.weight_mode_a_only)}.` });
   const memo = by("memo")[0];
   if (memo) facts.push({ big: `${pct(memo.control_fixed_pool.weight)} → ${pct(memo.weight)}`, text: "Memoriser's weight against a naive fixed pool of 20 repeating tasks, and against Skyfix's fresh tasks." });
   sim = { generated_at: simRaw.generated_at, tasks: simRaw.tasks, mode_counts: simRaw.mode_counts, network: simRaw.network,

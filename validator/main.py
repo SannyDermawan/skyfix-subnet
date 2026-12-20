@@ -91,8 +91,10 @@ def thumb_b64(img, px: int, quality=78) -> str:
 
 class Validator:
     def __init__(self, wallet, generator: TaskGenerator, miners: list[MinerRef], *,
-                 deadline_ms: int = DEFAULT_DEADLINE_MS, state_path: Optional[Path] = None):
+                 deadline_ms: int = DEFAULT_DEADLINE_MS, state_path: Optional[Path] = None,
+                 rule: str = scoring.DEFAULT_RULE):
         self.wallet = wallet
+        self.rule = rule
         self.gen = generator
         self.miners = miners
         self.deadline_ms = deadline_ms
@@ -129,9 +131,10 @@ class Validator:
         results = await asyncio.gather(*[self._query(client, m, body, task.task_id) for m in self.miners])
         answers = {m.uid: res for m, res in zip(self.miners, results)}
         scored = scoring.score_task(task.key_lat, task.key_lon, [
-            scoring.Answer(uid, a.get("lat"), a.get("lon"), a.get("radius_m"), a["ok"]) for uid, a in answers.items()])
+            scoring.Answer(uid, a.get("lat"), a.get("lon"), a.get("radius_m"), a["ok"]) for uid, a in answers.items()],
+            rule=self.rule, tracker=self.state.twins)
         for m in self.miners:
-            self.state.update(m.uid, scored[m.uid]["score"], m.hotkey)
+            self.state.update(m.uid, scored[m.uid]["score"], m.hotkey, mode=task.mode)
         return TaskRecord(task, scored, answers)
 
     async def run_round(self, block_hash: str, round_no: int, n_tasks: int) -> list[TaskRecord]:
@@ -151,8 +154,10 @@ class Validator:
             os.replace(tmp, self.state_path)
 
     def weights(self) -> dict[int, float]:
-        uids = {m.uid for m in self.miners}
-        return scoring.weights_from_ema({u: v for u, v in self.state.ema.items() if u in uids})
+        return self.state.weights([m.uid for m in self.miners], self.rule)
+
+    def credits(self) -> dict[int, float]:
+        return self.state.credits([m.uid for m in self.miners], self.rule)
 
 
 class RunLog:
@@ -239,6 +244,7 @@ def main():
     ap.add_argument("--secret-file", default=None)
     ap.add_argument("--min-rounds-before-weights", type=int, default=2)
     ap.add_argument("--no-set-weights", action="store_true")
+    ap.add_argument("--rule", default=scoring.DEFAULT_RULE, choices=["v1.1", "prd"])
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 
@@ -266,13 +272,13 @@ def main():
     gen = TaskGenerator(load_secret(a.secret_file), NaipCache(a.cache))
     added = gen.ensure_scenes(a.scenes, chain.block_info().hash)
     log.info("scenes: %d (%d new)", len(gen.scenes), added)
-    v = Validator(wallet, gen, miners, deadline_ms=a.deadline_ms, state_path=Path(a.state))
+    v = Validator(wallet, gen, miners, deadline_ms=a.deadline_ms, state_path=Path(a.state), rule=a.rule)
     rate_limit = chain.weights_rate_limit()
     cr = chain.commit_reveal_enabled()
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     runlog = RunLog(Path(a.runs_dir) / f"{today}.json", {
         "network": a.network, "netuid": a.netuid, "validator_uid": my_uid, "validator_hotkey": me,
-        "commit_reveal": cr, "weights_rate_limit": rate_limit, "demo_mode_local_endpoints": bool(local),
+        "commit_reveal": cr, "weights_rate_limit": rate_limit, "scoring_rule": a.rule, "demo_mode_local_endpoints": bool(local),
         "miners": {str(m.uid): {"hotkey": m.hotkey, "url": m.url if local else "on-chain axon"} for m in miners}})
     t_end = time.time() + a.duration_min * 60
     last_set_block = -10**9
@@ -295,7 +301,7 @@ def main():
             res = chain.set_weights(wallet, w)
             log.info("set_weights @%d success=%s %s cr=%s weights=%s", block, res.success, res.message, res.commit_reveal,
                      {k: round(x, 3) for k, x in w.items()})
-            runlog.add_weights(block, w, res, dict(v.state.ema))
+            runlog.add_weights(block, w, res, v.credits())
             if res.success:
                 last_set_block = block
         runlog.save()

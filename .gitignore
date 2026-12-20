@@ -19,3 +19,5 @@ venv/
 web/node_modules/
 web/dist/
 logs/
+*_secret
+data/sim/

@@ -1,0 +1,1053 @@
+{
+ "n_tasks": 40,
+ "n_scenes": 16,
+ "threads": 2,
+ "cpu": 4,
+ "generated_at": "2026-12-20T05:24:01Z",
+ "methods": {
+  "sift": {
+   "all": {
+    "median_error_m": 204.56,
+    "within_30m": 0.25,
+    "mean_score": 0.2295,
+    "median_secs": 0.829,
+    "p90_secs": 1.016,
+    "max_secs": 1.179
+   },
+   "mode_A": {
+    "median_error_m": 235.61,
+    "within_30m": 0.25,
+    "mean_score": 0.2305,
+    "median_secs": 0.797,
+    "p90_secs": 0.994,
+    "max_secs": 1.101
+   },
+   "mode_B": {
+    "median_error_m": 181.88,
+    "within_30m": 0.25,
+    "mean_score": 0.2284,
+    "median_secs": 0.843,
+    "p90_secs": 1.077,
+    "max_secs": 1.179
+   },
+   "tasks": [
+    {
+     "mode": "A",
+     "area": "salina_ks",
+     "error_m": 229.5,
+     "radius_m": 900.0,
+     "secs": 0.422,
+     "score": 0.0004
+    },
+    {
+     "mode": "B",
+     "area": "athens_ga",
+     "error_m": 327.42,
+     "radius_m": 900.0,
+     "secs": 0.819,
+     "score": 0.0
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 0.52,
+     "radius_m": 120.0,
+     "secs": 0.994,
+     "score": 0.8845
+    },
+    {
+     "mode": "B",
+     "area": "phoenix_az",
+     "error_m": 405.79,
+     "radius_m": 900.0,
+     "secs": 1.007,
+     "score": 0.0
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 372.45,
+     "radius_m": 900.0,
+     "secs": 0.83,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "austin_tx",
+     "error_m": 106.19,
+     "radius_m": 900.0,
+     "secs": 1.09,
+     "score": 0.0261
+    },
+    {
+     "mode": "A",
+     "area": "lincoln_ne",
+     "error_m": 190.57,
+     "radius_m": 900.0,
+     "secs": 1.016,
+     "score": 0.0016
+    },
+    {
+     "mode": "B",
+     "area": "fresno_ca",
+     "error_m": 196.45,
+     "radius_m": 900.0,
+     "secs": 1.179,
+     "score": 0.0013
+    },
+    {
+     "mode": "A",
+     "area": "salt_lake_ut",
+     "error_m": 185.62,
+     "radius_m": 900.0,
+     "secs": 0.934,
+     "score": 0.0018
+    },
+    {
+     "mode": "B",
+     "area": "new_orleans_la",
+     "error_m": 0.93,
+     "radius_m": 120.0,
+     "secs": 0.821,
+     "score": 0.8726
+    },
+    {
+     "mode": "A",
+     "area": "denver_co",
+     "error_m": 417.09,
+     "radius_m": 900.0,
+     "secs": 0.741,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "new_orleans_la",
+     "error_m": 69.3,
+     "radius_m": 900.0,
+     "secs": 0.892,
+     "score": 0.0893
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 373.54,
+     "radius_m": 900.0,
+     "secs": 0.946,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "albuquerque_nm",
+     "error_m": 2.35,
+     "radius_m": 40.0,
+     "secs": 0.872,
+     "score": 0.8923
+    },
+    {
+     "mode": "A",
+     "area": "fresno_ca",
+     "error_m": 1.0,
+     "radius_m": 40.0,
+     "secs": 0.961,
+     "score": 0.9304
+    },
+    {
+     "mode": "B",
+     "area": "salem_or",
+     "error_m": 92.13,
+     "radius_m": 900.0,
+     "secs": 0.882,
+     "score": 0.0417
+    },
+    {
+     "mode": "A",
+     "area": "salina_ks",
+     "error_m": 340.58,
+     "radius_m": 900.0,
+     "secs": 0.276,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "athens_ga",
+     "error_m": 276.48,
+     "radius_m": 900.0,
+     "secs": 0.617,
+     "score": 0.0001
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 1.8,
+     "radius_m": 40.0,
+     "secs": 0.683,
+     "score": 0.9075
+    },
+    {
+     "mode": "B",
+     "area": "phoenix_az",
+     "error_m": 157.8,
+     "radius_m": 900.0,
+     "secs": 0.629,
+     "score": 0.0047
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 241.71,
+     "radius_m": 900.0,
+     "secs": 0.673,
+     "score": 0.0003
+    },
+    {
+     "mode": "B",
+     "area": "austin_tx",
+     "error_m": 300.86,
+     "radius_m": 900.0,
+     "secs": 0.77,
+     "score": 0.0
+    },
+    {
+     "mode": "A",
+     "area": "lincoln_ne",
+     "error_m": 309.28,
+     "radius_m": 900.0,
+     "secs": 0.658,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "fresno_ca",
+     "error_m": 296.49,
+     "radius_m": 900.0,
+     "secs": 0.846,
+     "score": 0.0
+    },
+    {
+     "mode": "A",
+     "area": "salt_lake_ut",
+     "error_m": 270.28,
+     "radius_m": 900.0,
+     "secs": 0.767,
+     "score": 0.0001
+    },
+    {
+     "mode": "B",
+     "area": "new_orleans_la",
+     "error_m": 1.05,
+     "radius_m": 40.0,
+     "secs": 0.706,
+     "score": 0.929
+    },
+    {
+     "mode": "A",
+     "area": "denver_co",
+     "error_m": 197.09,
+     "radius_m": 900.0,
+     "secs": 0.626,
+     "score": 0.0013
+    },
+    {
+     "mode": "B",
+     "area": "new_orleans_la",
+     "error_m": 265.92,
+     "radius_m": 900.0,
+     "secs": 0.706,
+     "score": 0.0001
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 511.36,
+     "radius_m": 900.0,
+     "secs": 0.857,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "albuquerque_nm",
+     "error_m": 1.84,
+     "radius_m": 120.0,
+     "secs": 0.84,
+     "score": 0.8464
+    },
+    {
+     "mode": "A",
+     "area": "fresno_ca",
+     "error_m": 0.65,
+     "radius_m": 15.0,
+     "secs": 1.101,
+     "score": 0.9657
+    },
+    {
+     "mode": "B",
+     "area": "salem_or",
+     "error_m": 167.31,
+     "radius_m": 900.0,
+     "secs": 1.077,
+     "score": 0.0034
+    },
+    {
+     "mode": "A",
+     "area": "salina_ks",
+     "error_m": 271.91,
+     "radius_m": 900.0,
+     "secs": 0.407,
+     "score": 0.0001
+    },
+    {
+     "mode": "B",
+     "area": "athens_ga",
+     "error_m": 212.04,
+     "radius_m": 900.0,
+     "secs": 0.98,
+     "score": 0.0008
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 2.46,
+     "radius_m": 15.0,
+     "secs": 0.881,
+     "score": 0.9143
+    },
+    {
+     "mode": "B",
+     "area": "phoenix_az",
+     "error_m": 294.55,
+     "radius_m": 900.0,
+     "secs": 0.732,
+     "score": 0.0
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 192.78,
+     "radius_m": 900.0,
+     "secs": 0.756,
+     "score": 0.0015
+    },
+    {
+     "mode": "B",
+     "area": "austin_tx",
+     "error_m": 1.33,
+     "radius_m": 120.0,
+     "secs": 0.817,
+     "score": 0.8611
+    },
+    {
+     "mode": "A",
+     "area": "lincoln_ne",
+     "error_m": 299.51,
+     "radius_m": 900.0,
+     "secs": 0.828,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "fresno_ca",
+     "error_m": 364.22,
+     "radius_m": 900.0,
+     "secs": 0.865,
+     "score": 0.0
+    }
+   ]
+  },
+  "orb": {
+   "all": {
+    "median_error_m": 268.1,
+    "within_30m": 0.1,
+    "mean_score": 0.0959,
+    "median_secs": 0.581,
+    "p90_secs": 0.647,
+    "max_secs": 0.735
+   },
+   "mode_A": {
+    "median_error_m": 256.0,
+    "within_30m": 0.2,
+    "mean_score": 0.1833,
+    "median_secs": 0.578,
+    "p90_secs": 0.641,
+    "max_secs": 0.694
+   },
+   "mode_B": {
+    "median_error_m": 271.2,
+    "within_30m": 0.0,
+    "mean_score": 0.0086,
+    "median_secs": 0.612,
+    "p90_secs": 0.655,
+    "max_secs": 0.735
+   },
+   "tasks": [
+    {
+     "mode": "A",
+     "area": "salina_ks",
+     "error_m": 229.5,
+     "radius_m": 900.0,
+     "secs": 0.05,
+     "score": 0.0004
+    },
+    {
+     "mode": "B",
+     "area": "athens_ga",
+     "error_m": 327.42,
+     "radius_m": 900.0,
+     "secs": 0.548,
+     "score": 0.0
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 1.42,
+     "radius_m": 40.0,
+     "secs": 0.641,
+     "score": 0.9183
+    },
+    {
+     "mode": "B",
+     "area": "phoenix_az",
+     "error_m": 405.79,
+     "radius_m": 900.0,
+     "secs": 0.634,
+     "score": 0.0
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 372.45,
+     "radius_m": 900.0,
+     "secs": 0.124,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "austin_tx",
+     "error_m": 106.19,
+     "radius_m": 900.0,
+     "secs": 0.621,
+     "score": 0.0261
+    },
+    {
+     "mode": "A",
+     "area": "lincoln_ne",
+     "error_m": 190.57,
+     "radius_m": 900.0,
+     "secs": 0.694,
+     "score": 0.0016
+    },
+    {
+     "mode": "B",
+     "area": "fresno_ca",
+     "error_m": 196.45,
+     "radius_m": 900.0,
+     "secs": 0.623,
+     "score": 0.0013
+    },
+    {
+     "mode": "A",
+     "area": "salt_lake_ut",
+     "error_m": 185.62,
+     "radius_m": 900.0,
+     "secs": 0.58,
+     "score": 0.0018
+    },
+    {
+     "mode": "B",
+     "area": "new_orleans_la",
+     "error_m": 437.57,
+     "radius_m": 900.0,
+     "secs": 0.603,
+     "score": 0.0
+    },
+    {
+     "mode": "A",
+     "area": "denver_co",
+     "error_m": 417.09,
+     "radius_m": 900.0,
+     "secs": 0.568,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "new_orleans_la",
+     "error_m": 69.3,
+     "radius_m": 900.0,
+     "secs": 0.568,
+     "score": 0.0893
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 373.54,
+     "radius_m": 900.0,
+     "secs": 0.557,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "albuquerque_nm",
+     "error_m": 177.32,
+     "radius_m": 900.0,
+     "secs": 0.513,
+     "score": 0.0024
+    },
+    {
+     "mode": "A",
+     "area": "fresno_ca",
+     "error_m": 341.63,
+     "radius_m": 900.0,
+     "secs": 0.585,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "salem_or",
+     "error_m": 92.13,
+     "radius_m": 900.0,
+     "secs": 0.569,
+     "score": 0.0417
+    },
+    {
+     "mode": "A",
+     "area": "salina_ks",
+     "error_m": 340.58,
+     "radius_m": 900.0,
+     "secs": 0.058,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "athens_ga",
+     "error_m": 276.48,
+     "radius_m": 900.0,
+     "secs": 0.356,
+     "score": 0.0001
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 3.41,
+     "radius_m": 40.0,
+     "secs": 0.596,
+     "score": 0.8632
+    },
+    {
+     "mode": "B",
+     "area": "phoenix_az",
+     "error_m": 157.8,
+     "radius_m": 900.0,
+     "secs": 0.54,
+     "score": 0.0047
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 241.71,
+     "radius_m": 900.0,
+     "secs": 0.52,
+     "score": 0.0003
+    },
+    {
+     "mode": "B",
+     "area": "austin_tx",
+     "error_m": 300.86,
+     "radius_m": 900.0,
+     "secs": 0.655,
+     "score": 0.0
+    },
+    {
+     "mode": "A",
+     "area": "lincoln_ne",
+     "error_m": 309.28,
+     "radius_m": 900.0,
+     "secs": 0.581,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "fresno_ca",
+     "error_m": 296.49,
+     "radius_m": 900.0,
+     "secs": 0.634,
+     "score": 0.0
+    },
+    {
+     "mode": "A",
+     "area": "salt_lake_ut",
+     "error_m": 270.28,
+     "radius_m": 900.0,
+     "secs": 0.647,
+     "score": 0.0001
+    },
+    {
+     "mode": "B",
+     "area": "new_orleans_la",
+     "error_m": 433.31,
+     "radius_m": 900.0,
+     "secs": 0.637,
+     "score": 0.0
+    },
+    {
+     "mode": "A",
+     "area": "denver_co",
+     "error_m": 197.09,
+     "radius_m": 900.0,
+     "secs": 0.568,
+     "score": 0.0013
+    },
+    {
+     "mode": "B",
+     "area": "new_orleans_la",
+     "error_m": 265.92,
+     "radius_m": 900.0,
+     "secs": 0.481,
+     "score": 0.0001
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 511.36,
+     "radius_m": 900.0,
+     "secs": 0.576,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "albuquerque_nm",
+     "error_m": 322.98,
+     "radius_m": 900.0,
+     "secs": 0.504,
+     "score": 0.0
+    },
+    {
+     "mode": "A",
+     "area": "fresno_ca",
+     "error_m": 0.83,
+     "radius_m": 15.0,
+     "secs": 0.597,
+     "score": 0.9603
+    },
+    {
+     "mode": "B",
+     "area": "salem_or",
+     "error_m": 167.31,
+     "radius_m": 900.0,
+     "secs": 0.665,
+     "score": 0.0034
+    },
+    {
+     "mode": "A",
+     "area": "salina_ks",
+     "error_m": 271.91,
+     "radius_m": 900.0,
+     "secs": 0.082,
+     "score": 0.0001
+    },
+    {
+     "mode": "B",
+     "area": "athens_ga",
+     "error_m": 212.04,
+     "radius_m": 900.0,
+     "secs": 0.582,
+     "score": 0.0008
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 2.34,
+     "radius_m": 15.0,
+     "secs": 0.59,
+     "score": 0.9174
+    },
+    {
+     "mode": "B",
+     "area": "phoenix_az",
+     "error_m": 294.55,
+     "radius_m": 900.0,
+     "secs": 0.632,
+     "score": 0.0
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 192.78,
+     "radius_m": 900.0,
+     "secs": 0.564,
+     "score": 0.0015
+    },
+    {
+     "mode": "B",
+     "area": "austin_tx",
+     "error_m": 189.11,
+     "radius_m": 900.0,
+     "secs": 0.735,
+     "score": 0.0016
+    },
+    {
+     "mode": "A",
+     "area": "lincoln_ne",
+     "error_m": 299.51,
+     "radius_m": 900.0,
+     "secs": 0.629,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "fresno_ca",
+     "error_m": 364.22,
+     "radius_m": 900.0,
+     "secs": 0.646,
+     "score": 0.0
+    }
+   ]
+  },
+  "dino": {
+   "all": {
+    "median_error_m": 103.81,
+    "within_30m": 0.4,
+    "mean_score": 0.3506,
+    "median_secs": 2.74,
+    "p90_secs": 3.253,
+    "max_secs": 4.376
+   },
+   "mode_A": {
+    "median_error_m": 122.71,
+    "within_30m": 0.4,
+    "mean_score": 0.3609,
+    "median_secs": 2.712,
+    "p90_secs": 3.489,
+    "max_secs": 4.376
+   },
+   "mode_B": {
+    "median_error_m": 90.96,
+    "within_30m": 0.4,
+    "mean_score": 0.3403,
+    "median_secs": 2.79,
+    "p90_secs": 3.157,
+    "max_secs": 3.736
+   },
+   "tasks": [
+    {
+     "mode": "A",
+     "area": "salina_ks",
+     "error_m": 115.32,
+     "radius_m": 250.0,
+     "secs": 2.197,
+     "score": 0.0193
+    },
+    {
+     "mode": "B",
+     "area": "athens_ga",
+     "error_m": 119.73,
+     "radius_m": 250.0,
+     "secs": 2.529,
+     "score": 0.0166
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 0.77,
+     "radius_m": 40.0,
+     "secs": 2.685,
+     "score": 0.9371
+    },
+    {
+     "mode": "B",
+     "area": "phoenix_az",
+     "error_m": 228.19,
+     "radius_m": 250.0,
+     "secs": 3.003,
+     "score": 0.0004
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 130.1,
+     "radius_m": 250.0,
+     "secs": 1.839,
+     "score": 0.0118
+    },
+    {
+     "mode": "B",
+     "area": "austin_tx",
+     "error_m": 100.62,
+     "radius_m": 250.0,
+     "secs": 3.084,
+     "score": 0.0315
+    },
+    {
+     "mode": "A",
+     "area": "lincoln_ne",
+     "error_m": 238.69,
+     "radius_m": 250.0,
+     "secs": 2.391,
+     "score": 0.0003
+    },
+    {
+     "mode": "B",
+     "area": "fresno_ca",
+     "error_m": 2.93,
+     "radius_m": 40.0,
+     "secs": 3.736,
+     "score": 0.8762
+    },
+    {
+     "mode": "A",
+     "area": "salt_lake_ut",
+     "error_m": 254.54,
+     "radius_m": 250.0,
+     "secs": 3.151,
+     "score": 0.0002
+    },
+    {
+     "mode": "B",
+     "area": "new_orleans_la",
+     "error_m": 1.71,
+     "radius_m": 40.0,
+     "secs": 3.247,
+     "score": 0.9101
+    },
+    {
+     "mode": "A",
+     "area": "denver_co",
+     "error_m": 259.79,
+     "radius_m": 250.0,
+     "secs": 3.14,
+     "score": 0.0002
+    },
+    {
+     "mode": "B",
+     "area": "new_orleans_la",
+     "error_m": 81.3,
+     "radius_m": 250.0,
+     "secs": 2.563,
+     "score": 0.0599
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 82.01,
+     "radius_m": 250.0,
+     "secs": 4.084,
+     "score": 0.0585
+    },
+    {
+     "mode": "B",
+     "area": "albuquerque_nm",
+     "error_m": 2.03,
+     "radius_m": 15.0,
+     "secs": 2.95,
+     "score": 0.9262
+    },
+    {
+     "mode": "A",
+     "area": "fresno_ca",
+     "error_m": 0.54,
+     "radius_m": 15.0,
+     "secs": 3.253,
+     "score": 0.969
+    },
+    {
+     "mode": "B",
+     "area": "salem_or",
+     "error_m": 107.0,
+     "radius_m": 250.0,
+     "secs": 2.668,
+     "score": 0.0254
+    },
+    {
+     "mode": "A",
+     "area": "salina_ks",
+     "error_m": 200.4,
+     "radius_m": 250.0,
+     "secs": 2.223,
+     "score": 0.0011
+    },
+    {
+     "mode": "B",
+     "area": "athens_ga",
+     "error_m": 170.05,
+     "radius_m": 250.0,
+     "secs": 2.741,
+     "score": 0.0031
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 1.12,
+     "radius_m": 15.0,
+     "secs": 2.381,
+     "score": 0.9521
+    },
+    {
+     "mode": "B",
+     "area": "phoenix_az",
+     "error_m": 242.43,
+     "radius_m": 250.0,
+     "secs": 2.375,
+     "score": 0.0003
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 141.04,
+     "radius_m": 250.0,
+     "secs": 2.101,
+     "score": 0.0082
+    },
+    {
+     "mode": "B",
+     "area": "austin_tx",
+     "error_m": 282.23,
+     "radius_m": 250.0,
+     "secs": 2.098,
+     "score": 0.0001
+    },
+    {
+     "mode": "A",
+     "area": "lincoln_ne",
+     "error_m": 1.19,
+     "radius_m": 100.0,
+     "secs": 2.739,
+     "score": 0.8651
+    },
+    {
+     "mode": "B",
+     "area": "fresno_ca",
+     "error_m": 9.04,
+     "radius_m": 100.0,
+     "secs": 2.64,
+     "score": 0.6659
+    },
+    {
+     "mode": "A",
+     "area": "salt_lake_ut",
+     "error_m": 173.57,
+     "radius_m": 250.0,
+     "secs": 3.187,
+     "score": 0.0028
+    },
+    {
+     "mode": "B",
+     "area": "new_orleans_la",
+     "error_m": 1.46,
+     "radius_m": 15.0,
+     "secs": 3.157,
+     "score": 0.9423
+    },
+    {
+     "mode": "A",
+     "area": "denver_co",
+     "error_m": 1.03,
+     "radius_m": 100.0,
+     "secs": 3.179,
+     "score": 0.8695
+    },
+    {
+     "mode": "B",
+     "area": "new_orleans_la",
+     "error_m": 132.13,
+     "radius_m": 250.0,
+     "secs": 2.209,
+     "score": 0.011
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 387.48,
+     "radius_m": 250.0,
+     "secs": 3.489,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "albuquerque_nm",
+     "error_m": 1.31,
+     "radius_m": 40.0,
+     "secs": 3.093,
+     "score": 0.9216
+    },
+    {
+     "mode": "A",
+     "area": "fresno_ca",
+     "error_m": 0.89,
+     "radius_m": 15.0,
+     "secs": 4.376,
+     "score": 0.9587
+    },
+    {
+     "mode": "B",
+     "area": "salem_or",
+     "error_m": 48.55,
+     "radius_m": 250.0,
+     "secs": 3.153,
+     "score": 0.1784
+    },
+    {
+     "mode": "A",
+     "area": "salina_ks",
+     "error_m": 12.76,
+     "radius_m": 250.0,
+     "secs": 1.779,
+     "score": 0.5883
+    },
+    {
+     "mode": "B",
+     "area": "athens_ga",
+     "error_m": 252.6,
+     "radius_m": 250.0,
+     "secs": 3.121,
+     "score": 0.0002
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 0.34,
+     "radius_m": 15.0,
+     "secs": 2.439,
+     "score": 0.9748
+    },
+    {
+     "mode": "B",
+     "area": "phoenix_az",
+     "error_m": 2.22,
+     "radius_m": 100.0,
+     "secs": 2.838,
+     "score": 0.8359
+    },
+    {
+     "mode": "A",
+     "area": "austin_tx",
+     "error_m": 334.77,
+     "radius_m": 250.0,
+     "secs": 2.855,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "austin_tx",
+     "error_m": 24.25,
+     "radius_m": 100.0,
+     "secs": 2.173,
+     "score": 0.401
+    },
+    {
+     "mode": "A",
+     "area": "lincoln_ne",
+     "error_m": 409.13,
+     "radius_m": 250.0,
+     "secs": 2.089,
+     "score": 0.0
+    },
+    {
+     "mode": "B",
+     "area": "fresno_ca",
+     "error_m": 703.31,
+     "radius_m": 250.0,
+     "secs": 2.494,
+     "score": 0.0
+    }
+   ]
+  }
+ }
+}

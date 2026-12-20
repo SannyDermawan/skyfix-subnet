@@ -65,3 +65,14 @@ Cream/beige, gradasi ungu, emoji sebagai ikon, badge "New ✨", logo "Trusted by
 ## 7. QA visual dan batasnya
 
 Tidak ada browser headless yang bisa dipasang di sandbox ini (unduhan Chromium Playwright diblokir: `PLAYWRIGHT_DOWNLOAD_HOST=http://127.0.0.1:1`). Pengganti yang jujur: skrip dijalankan di jsdom (`web/qa/prerender.cjs`), lalu tata letaknya dirender WeasyPrint (`web/qa/render.py`) di 1366×768, 1440×900 dan 390×844. WeasyPrint menunjukkan kotak, lebar, wrap dan apa yang muat di layar pertama, tapi **tidak** menampilkan blur kaca, teks bergradasi, transform 3D kartu samping, dan animasi. Jadi hasil QA ini mengecek tata letak, bukan efek. Cek efek terakhir di browser sungguhan dilakukan pemilik (lihat OWNER-STEPS.md).
+
+### Hasil QA akhir (20 Des, data run asli)
+
+| Ukuran | File | Hasil |
+|---|---|---|
+| 1366×768 | `docs/qa/final-1366x768.png` | Navbar, badge, judul, dan seluruh panel live (foto, peta, 3 jawaban miner) muat tanpa scroll; kartu samping terlihat. |
+| 1440×900 | `docs/qa/final-1440x900.png` | Sama, dengan ruang lebih. |
+| 390×844 | `docs/qa/final-390x844.png` | Navbar pill disembunyikan, kartu samping disembunyikan, foto + peta berdampingan, jawaban miner di bawah; panel live muat di layar pertama. |
+
+Perbaikan dari loop QA: grid panel live diberi lebar tetap 780 px (sebelumnya kolom tengah bisa menyempit), badge dan item navbar `nowrap`, peta tidak lagi bergantung pada `aspect-ratio`, tata letak ponsel pakai flex, label grafik diberi warna langsung, dan panel live dibuka pada tugas contoh terjelas (error terkecil) dari run itu; tugas lain tetap bisa dipilih dengan ‹ ›.
+Kontras: teks utama #ededed dan teks redup #9a9a9a di atas hitam (rasio kontras ±17:1 dan ±7:1, di atas batas WCAG AA 4,5:1).

@@ -50,11 +50,11 @@ def test_late_malformed_missing_get_zero():
         assert out[uid]["score"] == 0.0 and out[uid]["error_m"] is None
 
 
-def test_twin_answers_split_the_score():
+def test_twin_answers_split_the_score_prd_rule():
     a = offset(*KEY, east_m=4)
     b = offset(*KEY, east_m=4.2)  # 0.2 m from a -> twin
     c = offset(*KEY, north_m=4)   # different answer, same quality
-    out = scoring.score_task(*KEY, [Answer(1, *a, 15, True), Answer(2, *b, 15, True), Answer(3, *c, 15, True)])
+    out = scoring.score_task(*KEY, [Answer(1, *a, 15, True), Answer(2, *b, 15, True), Answer(3, *c, 15, True)], rule="prd")
     assert out[1]["twins"] == out[2]["twins"] == 2 and out[3]["twins"] == 1
     assert out[1]["score"] == pytest.approx(out[1]["raw"] / 2)
     assert out[1]["score"] + out[2]["score"] == pytest.approx(out[3]["score"], rel=0.01)
@@ -99,3 +99,46 @@ def test_state_roundtrip():
 
 def test_all_zero_weights_do_not_divide_by_zero():
     assert scoring.weights_from_ema({1: 0.0, 2: 0.01}) == {1: 0.0, 2: 0.0}
+
+
+def test_v11_two_right_answers_are_not_split():
+    a = offset(*KEY, east_m=1.0)
+    b = offset(*KEY, east_m=1.2)
+    out = scoring.score_task(*KEY, [Answer(1, *a, 15, True), Answer(2, *b, 15, True)], rule="v1.1",
+                             tracker=scoring.TwinTracker())
+    assert out[1]["twins"] == out[2]["twins"] == 1
+    assert out[1]["score"] == pytest.approx(out[1]["raw"])
+
+
+def test_v11_wrong_together_flags_twins_then_splits_right_answers():
+    tr = scoring.TwinTracker()
+    wrong = offset(*KEY, east_m=300)
+    for _ in range(scoring.TWIN_FLAG_MIN):
+        out = scoring.score_task(*KEY, [Answer(1, *wrong, 50, True), Answer(2, *wrong, 50, True)], tracker=tr)
+        assert out[1]["twins"] == 2  # wrong together: split right away
+    assert tr.flagged(1, 2)
+    right = offset(*KEY, east_m=2)
+    out = scoring.score_task(*KEY, [Answer(1, *right, 15, True), Answer(2, *right, 15, True)], tracker=tr)
+    assert out[1]["twins"] == 2 and out[1]["score"] == pytest.approx(out[1]["raw"] / 2)
+
+
+def test_v11_mode_a_credit_capped_by_mode_b():
+    st = scoring.EmaState()
+    for _ in range(300):
+        st.update(1, 0.85, mode="A")   # source cheater: great on public tasks
+        st.update(1, 0.25, mode="B")   # ...not on secret ones
+        st.update(2, 0.40, mode="A")   # honest model, similar on both
+        st.update(2, 0.33, mode="B")
+    assert st.credit(1, "prd") > st.credit(2, "prd")
+    assert st.credit(1) == pytest.approx(0.5 * 0.25 + 0.5 * 1.5 * 0.25, rel=1e-3)
+    assert st.credit(2) > st.credit(1)
+    w = st.weights([1, 2])
+    assert w[2] > w[1]
+
+
+def test_state_roundtrip_with_modes_and_twins():
+    st = scoring.EmaState()
+    st.update(1, 0.5, "hk1", mode="A")
+    st.twins.observe(1, 2)
+    st2 = scoring.EmaState.from_dict(st.to_dict())
+    assert st2.ema_a == st.ema_a and st2.twins.counts == st.twins.counts

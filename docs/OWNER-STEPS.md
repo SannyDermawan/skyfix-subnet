@@ -13,7 +13,7 @@ Halaman hackathon menulis semua checkpoint "must be submitted via Typeform". Kal
 - **Project name:** Skyfix
 - **Track:** Track 1 — Build a Subnet
 - **What works now:** Subnet Skyfix jalan di localnet Bittensor 11: validator membuat soal foto udara NAIP, 3 miner (DINOv2-small + SIFT, SIFT, ORB) menjawab lewat HTTP bertanda tangan btauth/1, skor dalam meter, bobot dikirim dengan set_weights. Simulasi 5 jenis penyerang (≥200 tugas) sudah dijalankan. Testnet NetUID menyusul setelah test TAO.
-- **Repository:** (link GitHub setelah langkah 2)
+- **Repository:** https://github.com/SannyDermawan/skyfix-subnet
 
 ## 1. WSL2 + Ubuntu di laptop Windows
 
@@ -29,23 +29,16 @@ Restart laptop, buka "Ubuntu", buat user Linux. Lalu di Ubuntu:
 sudo apt update && sudo apt install -y python3-venv python3-pip git curl
 ```
 
-## 2. Ambil repo dan bikin repo GitHub `skyfix-subnet`
+## 2. Jadikan repo publik, lalu clone ke laptop
 
-Repo lengkap (dengan riwayat git) ada di file proyek ini: `skyfix/skyfix-subnet.bundle`. Unduh ke laptop, taruh di folder Ubuntu (mis. `~/`), lalu:
+Repo sudah gue buat dan push: https://github.com/SannyDermawan/skyfix-subnet. Aplikasi GitHub Claude hanya boleh membuat repo **privat**, jadi lu yang mengubahnya jadi publik (juri harus bisa membuka): di GitHub buka repo → **Settings** → paling bawah **Danger Zone** → **Change repository visibility** → **Public**.
+
+Lalu di Ubuntu:
 
 ```bash
-git clone ~/skyfix-subnet.bundle skyfix-subnet
+git clone https://github.com/SannyDermawan/skyfix-subnet.git
 cd skyfix-subnet
 ```
-
-Bikin repo **publik** baru bernama `skyfix-subnet` di akun GitHub lu (tanpa README, tanpa lisensi; lisensi MIT sudah ada). Lalu:
-
-```bash
-git remote set-url origin https://github.com/<username-lu>/skyfix-subnet.git
-git push -u origin main
-```
-
-GitHub akan minta login di browser atau token. Ketik sendiri, jangan dikirim ke chat.
 
 ## 3. Pasang dependensi dan cek tes
 
@@ -120,8 +113,8 @@ Push hasil run harian ke GitHub hanya kalau lu set `SKYFIX_AUTOPUSH=1` dan token
 
 ## 9. Deploy dashboard ke Vercel
 
-1. Isi `web/config.json`: `"netuid": <N>`, `"github": "https://github.com/<username-lu>/skyfix-subnet"`, `"video": "<link video>"`. Commit + push.
-2. Di vercel.com (akun gratis lu): **Add New → Project → Import** repo `skyfix-subnet`, set **Root Directory = `web`**. Build command dan output sudah diatur di `web/vercel.json` (`node build.mjs` → `dist`). Deploy.
+1. Isi `web/config.json`: `"netuid": <N>` dan `"video": "<link video>"` (link GitHub sudah terisi). Commit + push.
+2. Di vercel.com (akun gratis lu): **Add New → Project → Import** repo `SannyDermawan/skyfix-subnet`, set **Root Directory = `web`**. Build command dan output sudah diatur di `web/vercel.json` (`node build.mjs` → `dist`). Deploy.
 3. Buka hasilnya di browser laptop dan cek: kartu live terlihat tanpa scroll, animasi cahaya jalan, "Try it yourself" bisa diklik.
 4. Tes juri: minta satu teman lihat 10 detik lalu jelaskan Skyfix; lalu 30 detik untuk alur validator → miner → skor → chain. Tulis hasilnya ke `docs/STORY.md` bagian "Tes juri".
 

@@ -48,7 +48,10 @@
 
   // ---------- live panel ----------
   const samples = live.samples || [];
-  let idx = 0, trying = false, you = null;
+  // open on the clearest real example (smallest best error); every other task stays one click away
+  const bestErr = (s) => Math.min(...Object.values(s.answers).map((a) => (a.error_m == null ? 1e9 : a.error_m)));
+  let idx = samples.length ? samples.reduce((b, s, i) => (bestErr(s) < bestErr(samples[b]) ? i : b), 0) : 0;
+  let trying = false, you = null;
   const svgNS = "http://www.w3.org/2000/svg";
   function el(tag, attrs, parent) {
     const e = document.createElementNS(svgNS, tag);
@@ -178,7 +181,7 @@
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || "bar chart")}">`;
     rows.forEach((r, i) => {
       const y = i * rowH + 6, w = Math.max(1, (r.v / max) * (W - pad - 70));
-      s += `<text x="0" y="${y + 13}">${esc(r.name)}</text><rect x="${pad}" y="${y}" width="${w}" height="16" rx="5" fill="${r.color}" opacity=".9"/>` +
+      s += `<text x="0" y="${y + 13}" fill="#b0b0b0">${esc(r.name)}</text><rect x="${pad}" y="${y}" width="${w}" height="16" rx="5" fill="${r.color}" opacity=".9"/>` +
         `<text x="${pad + w + 8}" y="${y + 13}" style="fill:#ddd">${esc(r.label)}</text>`;
     });
     node.innerHTML = s + "</svg>";
@@ -189,8 +192,8 @@
     const maxX = Math.max(...xs);
     const X = (x) => L + (x / maxX) * (W - L - R), Y = (y) => T + (1 - y / maxY) * (H - T - B);
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || "line chart")}">`;
-    [0, .5, 1].forEach((f) => { s += `<line x1="${L}" x2="${W - R}" y1="${Y(maxY * f)}" y2="${Y(maxY * f)}" stroke="#ffffff14"/><text x="0" y="${Y(maxY * f) + 4}">${(maxY * f).toFixed(2)}</text>`; });
-    s += `<text x="${W - R}" y="${H - 4}" text-anchor="end">${esc(opts.xlabel || "")}</text>`;
+    [0, .5, 1].forEach((f) => { s += `<line x1="${L}" x2="${W - R}" y1="${Y(maxY * f)}" y2="${Y(maxY * f)}" stroke="#ffffff14"/><text x="0" y="${Y(maxY * f) + 4}" fill="#8a8a8a">${(maxY * f).toFixed(2)}</text>`; });
+    s += `<text x="${W - R}" y="${H - 4}" text-anchor="end" fill="#8a8a8a">${esc(opts.xlabel || "")}</text>`;
     series.forEach((se) => {
       s += `<polyline fill="none" stroke="${se.color}" stroke-width="${se.width || 2}" stroke-dasharray="${se.dash || ""}" points="${se.v.map((y, i) => X(xs[i]) + "," + Y(y)).join(" ")}"/>`;
     });
@@ -222,7 +225,7 @@
     $("#simBody").innerHTML = su.map((u) => {
       const m = sm[u];
       return `<tr><td><span class="tag ${m.role}">${m.role}</span> ${esc(m.short)}</td><td>${esc(m.attack)}</td><td>${esc(m.defence)}</td>
-        <td class="num">${m.stats.mode_A.mean_score.toFixed(3)}</td><td class="num">${m.stats.mode_B.mean_score.toFixed(3)}</td><td class="num">${pct(m.weight)}</td></tr>`;
+        <td class="num">${m.stats.mode_A.mean_score.toFixed(3)}</td><td class="num">${m.stats.mode_B.mean_score.toFixed(3)}</td><td class="num">${pct(m.weight_prd_rule)}</td><td class="num"><b>${pct(m.weight)}</b></td></tr>`;
     }).join("");
     $("#cfFacts").innerHTML = (sim.facts || []).map((f) => `<div class="glass fact"><div class="big">${esc(f.big)}</div><p>${esc(f.text)}</p></div>`).join("");
   }

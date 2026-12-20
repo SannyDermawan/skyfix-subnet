@@ -101,17 +101,32 @@ def run_phase(v: Validator, gen, n_tasks: int, per_round: int, leak: Path, tag: 
         with leak.open("a") as fh:  # "publish" finished tasks with their keys, like a dashboard would
             for r in recs:
                 fh.write(json.dumps({"dhash": str(dhash(r.task.query)), "lat": r.task.key_lat, "lon": r.task.key_lon}) + "\n")
-        timeline.append({"tasks": len(records), "ema": {str(u): round(x, 4) for u, x in v.state.ema.items()}})
+        timeline.append({"tasks": len(records), "ema": {str(u): round(x, 4) for u, x in v.credits().items()}})
         print(f"[{tag}] {len(records)}/{n_tasks} tasks", flush=True)
     return records, timeline
 
 
-def ema_weights(records, uids, use=lambda r, u, s: s["score"]):
+def compact(records):
+    """Everything needed to replay the scoring offline (answers + key + mode)."""
+    return [{"mode": r.task.mode, "key": [r.task.key_lat, r.task.key_lon],
+             "answers": {str(u): [a.get("lat"), a.get("lon"), a.get("radius_m"), bool(a["ok"])] for u, a in r.answers.items()}}
+            for r in records]
+
+
+def replay(rows, uids, rule="v1.1", split=True, modes=("A", "B")):
+    """Re-score recorded answers under another rule (counterfactuals from the same run)."""
     st = scoring.EmaState()
-    for r in records:
+    for row in rows:
+        if row["mode"] not in modes:
+            continue
+        ans = [scoring.Answer(int(u), *v) for u, v in row["answers"].items()]
+        out = scoring.score_task(*row["key"], ans, rule=rule, tracker=st.twins)
         for u in uids:
-            st.update(u, use(r, u, r.scored[u]))
-    return scoring.weights_from_ema(st.ema), st.ema
+            s = out[u]["score"] if split else out[u]["raw"]
+            st.update(u, s, mode=row["mode"])
+    if modes == ("A",):  # Mode A only: no secret set, plain EMA over A tasks
+        return scoring.weights_from_ema({u: st.ema.get(u, 0.0) for u in uids})
+    return st.weights(uids, rule)
 
 
 def summarise(records, uid):
@@ -172,9 +187,11 @@ def main():
         records, timeline = run_phase(v, gen, a.tasks, a.per_round, leak, "fresh")
         fresh_secs = time.time() - t0
         weights = v.weights()
-        ema = dict(v.state.ema)
-        w_nosplit, _ = ema_weights(records, uids, lambda r, u, s: s["raw"])
-        w_aonly, _ = ema_weights([r for r in records if r.task.mode == "A"], uids)
+        ema = v.credits()
+        rows = compact(records)
+        w_prd = replay(rows, uids, rule="prd")
+        w_nosplit = replay(rows, uids, rule="v1.1", split=False)
+        w_aonly = replay(rows, uids, rule="prd", modes=("A",))
         # control: naive fixed pool (memoriser sees repeats after the first pass)
         leak.write_text("")
         v2 = Validator(vw, gen, miners)
@@ -213,20 +230,24 @@ def main():
         "params": {"acc_scale_m": scoring.ACC_SCALE_M, "honesty_weight": scoring.HONESTY_WEIGHT,
                    "twin_m": scoring.TWIN_M, "ema_alpha": scoring.EMA_ALPHA, "min_ema": scoring.MIN_EMA,
                    "deadline_ms": v.deadline_ms},
-        "miners": {str(u): {**meta[u], "stats": summarise(records, u), "ema": round(ema.get(u, 0), 5),
+        "rule": v.rule,
+        "miners": {str(u): {**meta[u], "stats": summarise(records, u), "credit": round(ema.get(u, 0), 5),
+                            "ema_A": round(v.state.ema_a.get(u, 0), 5), "ema_B": round(v.state.ema_b.get(u, 0), 5),
                             "weight": round(weights.get(u, 0), 5),
+                            "weight_prd_rule": round(w_prd.get(u, 0), 5),
                             "weight_no_twin_split": round(w_nosplit.get(u, 0), 5),
                             "weight_mode_a_only": round(w_aonly.get(u, 0), 5),
                             "control_fixed_pool": {"weight": round(w_ctrl.get(u, 0), 5),
                                                    "mean_score": summarise(ctrl, u)["all"]["mean_score"]}}
                    for u in uids},
         "timeline": timeline,
+        "records": rows,
         "set_weights": tx, "onchain_weights_after": onchain,
         "samples": samples,
         "notes": "Real run on a local subtensor (Docker devnet image). All numbers come from this run.",
     }
     Path(a.out).write_text(json.dumps(out, indent=1))
-    print(json.dumps({u: {"label": m["label"], "weight": m["weight"], "A": m["stats"]["mode_A"]["mean_score"],
+    print(json.dumps({u: {"label": m["label"], "weight": m["weight"], "prd": m["weight_prd_rule"], "A": m["stats"]["mode_A"]["mean_score"],
                           "B": m["stats"]["mode_B"]["mean_score"], "noSplit": m["weight_no_twin_split"],
                           "Aonly": m["weight_mode_a_only"], "fixedPool": m["control_fixed_pool"]["weight"]}
                       for u, m in out["miners"].items()}, indent=1))
