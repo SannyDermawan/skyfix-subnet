@@ -36,32 +36,60 @@ h1, .sx-head h2, .faq-head h2, .why-big, .st-h2, .st-title { background: none !i
 /* horizon: a crisp orange rim instead of a beige haze */
 .earth { box-shadow: 0 -24px 90px -40px rgba(var(--warm), .45) !important; }
 
-/* ---------- maximum contrast (round 2) ----------
-   Cards are pure black like the page, outlined with a solid white 1px line (miner cards and miner rows
-   use the miner's own colour). No gradients, glows, inset or soft shadows, no translucency. */
-:root { --card: #000; --card-2: #000; --line: #ffffff; --line-hi: #00e0b8; --muted: #c2c2c2; --dim: #b3b3b3; --border: #5c5c5c; --border-strong: #ffffff; }
-.glass, .live, .side-card, .st-stage, .st-card, .faq-item, .faq-item[open]:not(.closing), .sx-more, .st-more,
-.g-score, .tiers li, .loop-node:not(.key), .road, .why, .use, .race-card, .game, .money, .loop-wrap, .bz {
-  background: #000 !important; border: 1px solid #fff !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-.glass:hover, .faq-item:hover, .use:hover, .why:hover { border-color: var(--m1) !important; }
-.live { box-shadow: none !important; }
-/* the two tilted miner cards and the miner rows: outlined in the miner's colour */
-.side-card { background: #000 !important; border: 1.5px solid var(--c, #fff) !important; box-shadow: none !important; }
-.side-card h3 { color: #fff; }
-.side-card .sub2, .side-card .delta { color: #c2c2c2 !important; }
-.side-card .big { color: #fff; font-weight: 500; }
-.answers li { background: #000 !important; border: 1px solid var(--c, #fff) !important; }
-.answers li small { color: #c2c2c2 !important; }
-.answers li b { color: #fff; font-weight: 600; }
-/* chips, inner boxes and controls: black with a crisp line */
+
+/* ---------- cards, final design ----------
+   Base for every card: pure black (same as the page), one crisp 1px hairline, no gradient, no soft
+   shadow, no translucency. Identity comes from committed colour, not from grey. */
+:root { --hair: #2b2b2b; --hair-hi: #4d4d4d; --muted: #bdbdbd; --dim: #b3b3b3; --border: #2b2b2b; --border-strong: #4d4d4d; }
+.glass, .live, .st-stage, .st-card, .faq-item, .faq-item[open]:not(.closing), .sx-more, .st-more, .g-score, .tiers li,
+.loop-node:not(.key), .road, .why, .use, .race-card, .game, .money, .loop-wrap, .bz, .side-card {
+  background: #000 !important; border: 1px solid var(--hair) !important; box-shadow: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 .chip, .stepper button, .st-chip, .sx-btn:not(.primary), .seg, .rico, .use-ico, .mf-node:not(.key), .board-stats span,
-.badge, .ft-status, .ft-gh, .ft-top, .st-phases li, .nb-gh, .nb-burger, .bz-who li, .bz-node:not(.key):not(.hot), .tiers li {
-  background: #000 !important; border: 1px solid #fff !important; box-shadow: none !important; }
+.badge, .ft-status, .ft-gh, .ft-top, .st-phases li, .nb-gh, .nb-burger, .bz-who li, .bz-node:not(.key):not(.hot) {
+  background: #000 !important; border: 1px solid var(--hair-hi) !important; box-shadow: none !important; }
 .chip:hover, .stepper button:hover, .st-chip:hover, .sx-btn:not(.primary):hover, .ft-gh:hover, .ft-top:hover, .nb-gh:hover { background: #fff !important; color: #000 !important; border-color: #fff !important; }
-.bz-node.hot { background: #000 !important; box-shadow: none !important; }
-/* images inside cards keep a clean edge */
-.query img, .map-wrap, .g-map, .g-photo-frame, .st-photo-frame, .st-mini, .st-map > img:first-child { border-color: #fff !important; box-shadow: none !important; }
-/* readable secondary text everywhere */
+.query img, .map-wrap, .g-map, .g-photo-frame, .st-photo-frame, .st-mini, .st-map > img:first-child { border-color: var(--hair-hi) !important; box-shadow: none !important; }
 .live-meta, figcaption, .eyebrow, .sx-kicker, .faq-kicker, .bz-k, .why-src, .ft-credit, .ft-note, .ft-col h3, .bz-plan, .bz-node span, .bz-road span, .st-card p, .use p, .faq-n, .g-note, .race-foot { color: #b3b3b3 !important; }
-.nb[data-scrolled="true"] .nb-bar, .nb[data-open="true"] .nb-bar { background-color: #000 !important; border-color: #fff !important; box-shadow: none !important; }
 .bz-node.key span, .loop-node.key span { color: #333 !important; }
+.bz-node.hot { background: #000 !important; box-shadow: none !important; }
+.nb[data-scrolled="true"] .nb-bar, .nb[data-open="true"] .nb-bar { background-color: #000 !important; border-color: var(--hair) !important; box-shadow: none !important; }
+.side-card .sub2, .side-card .delta, .answers li small { color: #c9c9c9 !important; }
+.side-card .big { color: #fff; font-weight: 500; }
+.answers li b { color: #fff; font-weight: 600; }
+
+/* ---- option A: committed colour surfaces for anything that belongs to a miner ---- */
+html[data-cards="a"] .side-card { background: color-mix(in srgb, var(--c, #fff) 17%, #000) !important; border-color: color-mix(in srgb, var(--c, #fff) 55%, #000) !important; }
+html[data-cards="a"] .answers li { background: color-mix(in srgb, var(--c, #fff) 15%, #000) !important; border: 1px solid color-mix(in srgb, var(--c, #fff) 45%, #000) !important; }
+html[data-cards="a"] .side-card .sub2, html[data-cards="a"] .side-card .delta, html[data-cards="a"] .answers li small { color: color-mix(in srgb, var(--c, #fff) 30%, #fff) !important; }
+
+/* ---- option B: aerial texture with a sharp accent edge ---- */
+html[data-cards="b"] .side-card { background: linear-gradient(#000c, #000 62%), var(--img, none) center / cover !important; border: 0 !important; border-left: 3px solid var(--c, #fff) !important; }
+html[data-cards="b"] .answers li { border: 0 !important; border-left: 3px solid var(--c, #fff) !important; border-radius: 4px 10px 10px 4px !important; background: #0a0a0a !important; }
+
+/* ---- option C: hairline that lights up in the card's colour under the cursor ---- */
+html[data-cards="c"] :is(.glass, .side-card, .faq-item, .live)::before,
+html[data-cards="ac"] :is(.glass, .side-card, .faq-item, .live)::before,
+html[data-cards="bc"] :is(.glass, .side-card, .faq-item, .live)::before {
+  content: "" !important; display: block !important; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: radial-gradient(220px circle at var(--mx, -400px) var(--my, -400px), var(--c, #00e0b8), transparent 70%) !important;
+  -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000); mask-composite: exclude;
+  opacity: 0; transition: opacity .25s; }
+html[data-cards="c"] :is(.glass, .side-card, .faq-item, .live):hover::before,
+html[data-cards="ac"] :is(.glass, .side-card, .faq-item, .live):hover::before,
+html[data-cards="bc"] :is(.glass, .side-card, .faq-item, .live):hover::before { opacity: 1; }
+.faq-item { position: relative; }
+
+/* ---- final pick: A + C ---- */
+html[data-cards="ac"] .side-card { background: color-mix(in srgb, var(--c, #fff) 17%, #000) !important; border-color: color-mix(in srgb, var(--c, #fff) 55%, #000) !important; }
+html[data-cards="ac"] .answers li { background: color-mix(in srgb, var(--c, #fff) 15%, #000) !important; border: 1px solid color-mix(in srgb, var(--c, #fff) 45%, #000) !important; }
+html[data-cards="ac"] .side-card .sub2, html[data-cards="ac"] .side-card .delta, html[data-cards="ac"] .answers li small { color: color-mix(in srgb, var(--c, #fff) 30%, #fff) !important; }
+@media (prefers-reduced-motion: reduce) { html[data-cards] :is(.glass, .side-card, .faq-item, .live)::before { transition: none; } }
+
+/* ---- final pick: B's sharp accent edge + C's lit hairline, on pure black ---- */
+html[data-cards="bc"] .side-card { background: #000 !important; border: 1px solid var(--hair) !important; border-left: 3px solid var(--c, #fff) !important; }
+html[data-cards="bc"] .side-card .big { color: var(--c, #fff); }
+html[data-cards="bc"] .answers li { background: #000 !important; border: 1px solid var(--hair) !important; border-left: 3px solid var(--c, #fff) !important; }
+html[data-cards="bc"] .answers li:first-child { border-color: color-mix(in srgb, var(--c, #fff) 60%, #000) !important; border-left-color: var(--c, #fff) !important; }
+html[data-cards="bc"] .faq-item[open]:not(.closing) { border-left: 3px solid var(--m1) !important; }

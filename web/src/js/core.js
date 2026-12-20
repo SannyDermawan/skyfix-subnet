@@ -11,6 +11,7 @@
   const pct = (x) => (x == null ? "—" : Math.round(x * 100) + "%");
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.dataset.cards = (new URLSearchParams(location.search).get("cards")) || "bc";
   if (location.hash === "#hero-b") document.body.dataset.hero = "b";
 
   function hav(lat1, lon1, lat2, lon2) {
@@ -192,6 +193,8 @@
     if (!node || !u) return;
     const m = miners[u], st = (live.summary || {})[u] || {};
     node.style.setProperty("--c", m.hex);
+    const smp = samples.find((x) => x.answers && x.answers[u]) || samples[0];
+    if (smp) node.style.setProperty("--img", `url(${img(smp.map_b64)})`);
     node.innerHTML = `<h3><span class="sw" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${m.color};margin-right:7px"></span>${esc(mname(u))}</h3>
       <div class="sub2">UID ${u} · ${esc(m.model || "")}</div>
       <div class="big">${pct(st.within_30m)}</div>
@@ -220,7 +223,7 @@
     const glow = $("#cursorGlow");
     addEventListener("pointermove", (e) => {
       if (glow) glow.style.transform = `translate(${e.clientX - 300}px, ${e.clientY - 300}px)`;
-      const t = e.target.closest && e.target.closest(".glass, .side-card");
+      const t = e.target.closest && e.target.closest(".glass, .side-card, .faq-item, .live");
       if (t) { const b = t.getBoundingClientRect(); t.style.setProperty("--mx", e.clientX - b.left + "px"); t.style.setProperty("--my", e.clientY - b.top + "px"); }
     }, { passive: true });
     // gentle 3D tilt on .tilt cards
