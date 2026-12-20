@@ -1,0 +1,45 @@
+<header class="nb" id="nb" data-scrolled="false" data-open="false">
+  <div class="nb-shell" id="nbShell">
+    <div class="nb-bar">
+      <a class="nb-brand" href="#top" aria-label="Skyfix, back to top">
+        <svg class="nb-mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g class="nb-mark-ring"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g><circle class="nb-mark-dot" cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
+        <span class="nb-word">Skyfix</span>
+      </a>
+
+      <!-- Absolutely centred on the bar, like agenteco: justify-between would drift it whenever the right group grows. -->
+      <nav class="nb-links" aria-label="Sections">
+        <span class="nb-ind" aria-hidden="true"></span>
+        <a class="nb-link" href="#problem" data-sec="problem"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.6"/><path d="M8 1v2.2M8 12.8V15M1 8h2.2M12.8 8H15"/><path d="m5.4 5.4 5.2 5.2"/></svg>Problem</a>
+        <a class="nb-link" href="#how" data-sec="how"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="2.6" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="13.4" cy="8" r="1.3"/><path d="M3.9 8H6.7M9.3 8H12.1" stroke-linecap="round"/></svg>How it works</a>
+        <a class="nb-link" href="#anti" data-sec="anti"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 3 3.6v4c0 3 2 5 5 6.6 3-1.6 5-3.6 5-6.6v-4L8 1.8Z"/><path d="m5.9 8 1.5 1.5L10.3 6.6"/></svg>Anti-cheat</a>
+        <a class="nb-link" href="#play" data-sec="play"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2.2 12.6 7 8.4 8.4 7 12.6 3 2.2Z"/><path d="m8.6 8.6 3.6 3.6"/></svg>Try it</a>
+        <a class="nb-link" href="#docs" data-sec="docs"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none"><rect x="1.5" y="1.5" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="9.5" y="1.5" width="5" height="5" rx="1.2" fill="currentColor" opacity=".55"/><rect x="1.5" y="9.5" width="5" height="5" rx="1.2" fill="currentColor" opacity=".55"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="currentColor" opacity=".85"/></svg>Business</a>
+      </nav>
+
+      <div class="nb-right">
+        <a class="nb-gh" id="navGithub" href="#" target="_blank" rel="noopener noreferrer" aria-label="Skyfix on GitHub" title="View source on GitHub">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span class="nb-gh-label">GitHub</span>
+        </a>
+        <a class="nb-cta" id="testnetBtn" href="#" target="_blank" rel="noopener">
+          <span class="nb-cta-long">View on testnet</span><span class="nb-cta-short" aria-hidden="true">Testnet</span>
+          <span class="nb-pend">pending</span>
+          <span class="nb-cta-arrow" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6"/><path d="M6.5 3.5 9 6l-2.5 2.5"/></svg></span>
+        </a>
+        <button class="nb-burger" id="nbBurger" type="button" aria-expanded="false" aria-controls="nbPanel" aria-label="Open menu">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nb-panel" id="nbPanel" hidden>
+      <nav aria-label="Sections menu" tabindex="-1" id="nbPnav">
+        <ul class="nb-plist" id="nbPlist"></ul>
+      </nav>
+      <div class="nb-pfoot">
+        <a class="nb-gh nb-gh-wide" id="navGithubM" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+        <a class="nb-cta nb-cta-wide" id="nbTestnetM" href="#" target="_blank" rel="noopener"><span>View on testnet</span><span class="nb-pend">pending</span><span class="nb-cta-arrow" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6"/><path d="M6.5 3.5 9 6l-2.5 2.5"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</header>

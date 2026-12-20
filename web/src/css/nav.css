@@ -1,0 +1,199 @@
+/* ---------- navbar (partials/nav.html + js/nav.js) ----------
+   Adapted from agenteco-multichain's landing Navbar: transparent full-width bar at the top that
+   condenses into a blurred, bordered pill after 10px of scroll; centred links with icons; one white
+   indicator pill that slides between links and grows in/out; white CTA with a dark arrow chip.
+   Plus a mobile sheet (agenteco hides links on small screens; here they live in a menu). */
+.nb {
+  --nb-ink: #f5f5f7;
+  --nb-dim: #8b8d96;
+  --nb-dur: .5s;
+  --nb-spring: cubic-bezier(.3, 1.24, .45, 1);
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  display: flex; justify-content: center;
+  padding: 24px 12px 0;
+  pointer-events: none;
+  transition: padding var(--nb-dur) var(--ease);
+  transform: translateZ(0);
+}
+.nb[data-scrolled="true"] { padding-top: 18px; }
+.nb-shell { position: relative; width: 100%; max-width: 1280px; pointer-events: auto; transition: max-width var(--nb-dur) var(--ease); }
+.nb[data-scrolled="true"] .nb-shell { max-width: 1160px; }
+
+/* the bar / pill */
+.nb-bar {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  height: 68px; padding: 0 4px;
+  border: 1px solid transparent; border-radius: 999px;
+  background: transparent; box-shadow: none;
+  transition: height var(--nb-dur) var(--ease), padding var(--nb-dur) var(--ease), background-color var(--nb-dur) var(--ease),
+    border-color var(--nb-dur) var(--ease), box-shadow var(--nb-dur) var(--ease), -webkit-backdrop-filter var(--nb-dur) var(--ease), backdrop-filter var(--nb-dur) var(--ease);
+}
+.nb[data-scrolled="true"] .nb-bar,
+.nb[data-open="true"] .nb-bar {
+  height: 58px; padding: 0 10px 0 12px;
+  border-color: rgba(255, 255, 255, .15);
+  background-color: rgba(12, 12, 14, .62);
+  box-shadow: 0 12px 40px -16px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .05);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5);
+}
+.nb-bar::before { /* soft top highlight on the glass, only once it is a pill */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 55%);
+  transition: opacity var(--nb-dur) var(--ease);
+}
+.nb[data-scrolled="true"] .nb-bar::before, .nb[data-open="true"] .nb-bar::before { opacity: 1; }
+
+/* brand */
+.nb-brand { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px; padding: 6px 8px 6px 4px; border-radius: 999px; color: var(--nb-ink); text-decoration: none; flex-shrink: 0; }
+.nb-word { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.nb-mark { display: block; overflow: visible; }
+.nb-mark-ring { transform-box: fill-box; transform-origin: center; transition: transform .7s var(--nb-spring); }
+.nb-mark-dot { transform-box: fill-box; transform-origin: center; }
+.nb-brand:hover .nb-mark-ring, .nb-brand:focus-visible .nb-mark-ring { transform: rotate(90deg); }
+.nb-brand:hover .nb-mark-dot { animation: nbLock .6s var(--ease); }
+.nb-mark.hello .nb-mark-ring { animation: nbHello 1.1s var(--ease) both; }
+@keyframes nbHello { 0% { transform: scale(1.35) rotate(-45deg); opacity: .2; } 60% { opacity: 1; } 100% { transform: none; } }
+@keyframes nbLock { 0%, 100% { transform: none; } 40% { transform: scale(1.6); } }
+
+/* centred links */
+.nb-links {
+  position: absolute; left: 50%; top: 50%; z-index: 1; transform: translate(-50%, -50%);
+  display: flex; align-items: center; gap: 2px;
+}
+.nb-link {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 15px; border-radius: 999px; white-space: nowrap;
+  font-size: 13.5px; font-weight: 450; color: var(--nb-dim); text-decoration: none;
+  transition: color .3s var(--ease), background-color .2s var(--ease);
+}
+.nb-link svg { width: 14px; height: 14px; flex-shrink: 0; opacity: .85; }
+.nb-link:hover { color: var(--nb-ink); background-color: rgba(255, 255, 255, .05); }
+.nb-link[aria-current] { color: var(--nb-ink); font-weight: 500; }
+.nb[data-scrolled="true"] .nb-link[aria-current] { color: #08090d; background-color: transparent; }
+.nb-link:focus-visible { outline-offset: 0; }
+/* the sliding indicator; nav.js sets --x / --w from the active link's box */
+.nb-ind {
+  position: absolute; left: 0; top: 0; height: 100%; width: var(--w, 0px); border-radius: 999px; pointer-events: none;
+  background: var(--nb-ink); box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 6px 18px -6px rgba(255, 255, 255, .35);
+  transform: translateX(var(--x, 0px)) scale(.6); opacity: 0;
+  transition: transform .55s var(--nb-spring), width .55s var(--nb-spring), opacity .3s var(--ease);
+}
+.nb-ind.on { opacity: 1; transform: translateX(var(--x, 0px)) scale(1); }
+.nb-ind.jump { transition: opacity .3s var(--ease), transform .45s var(--nb-spring); }
+
+/* right group */
+.nb-right { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.nb-gh {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 12px;
+  border: 1px solid rgba(255, 255, 255, .1); border-radius: 999px; background: rgba(13, 15, 20, .6);
+  color: var(--nb-ink); font-size: 13.5px; font-weight: 500; text-decoration: none;
+  transition: transform .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease), background-color .2s var(--ease);
+}
+/* in the bar it is agenteco's round icon-only GitHub button; the sheet shows icon + label */
+.nb-right > .nb-gh { width: 36px; padding: 0; justify-content: center; }
+.nb-right > .nb-gh .nb-gh-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nb-gh:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, .25); background: rgba(22, 24, 30, .75); box-shadow: 0 0 22px rgba(122, 167, 255, .28); }
+
+.nb-cta {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 6px 0 16px;
+  border: 1px solid var(--nb-ink); border-radius: 999px; background: var(--nb-ink);
+  color: #08090d; font-size: 13.5px; font-weight: 500; white-space: nowrap; text-decoration: none;
+  transition: transform .2s var(--ease), filter .2s var(--ease), box-shadow .2s var(--ease);
+}
+.nb-cta-arrow { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #08090d; color: var(--nb-ink); transition: transform .2s var(--ease); }
+.nb-cta:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 0 24px rgba(122, 167, 255, .4); }
+.nb-cta:hover .nb-cta-arrow { transform: translateX(2px); }
+.nb-cta-short, .nb-pend { display: none; }
+/* explorer URL not known yet: core.js sets aria-disabled; show a muted pill with a "pending" hint */
+.nb-cta[aria-disabled="true"] {
+  padding: 0 7px 0 14px; cursor: not-allowed;
+  background: rgba(255, 255, 255, .03); border-color: var(--border-strong); color: var(--muted);
+}
+.nb-cta[aria-disabled="true"]:hover { transform: none; filter: none; box-shadow: none; }
+.nb-cta[aria-disabled="true"] .nb-cta-arrow { display: none; }
+.nb-cta[aria-disabled="true"] .nb-pend {
+  display: inline-flex; align-items: center; gap: 5px; height: 21px; padding: 0 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 500; letter-spacing: .02em; color: #d9c49b;
+  background: rgba(232, 180, 90, .1); border: 1px solid rgba(232, 180, 90, .22);
+}
+.nb-cta[aria-disabled="true"] .nb-pend::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--m2); box-shadow: 0 0 0 2px rgba(232, 180, 90, .2); }
+
+/* hamburger (shown below the desktop breakpoint) */
+.nb-burger {
+  display: none; position: relative; width: 40px; height: 40px; padding: 0; flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, .12); border-radius: 50%; background: rgba(13, 15, 20, .6); color: var(--nb-ink); cursor: pointer;
+  transition: border-color .2s var(--ease), background-color .2s var(--ease);
+}
+.nb-burger:hover { border-color: rgba(255, 255, 255, .28); }
+.nb-burger span { position: absolute; left: 12px; right: 12px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform .35s var(--nb-spring), top .35s var(--ease); }
+.nb-burger span:first-child { top: 15.5px; }
+.nb-burger span:last-child { top: 21.5px; }
+.nb-burger[aria-expanded="true"] { background: rgba(255, 255, 255, .08); }
+.nb-burger[aria-expanded="true"] span:first-child { top: 18.5px; transform: rotate(45deg); }
+.nb-burger[aria-expanded="true"] span:last-child { top: 18.5px; transform: rotate(-45deg); }
+
+/* mobile sheet */
+.nb-panel {
+  position: absolute; left: 0; right: 0; top: calc(100% + 8px);
+  padding: 8px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 24px;
+  background: rgba(10, 10, 12, .96); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5);
+  box-shadow: 0 30px 80px -24px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .05);
+  max-height: calc(100dvh - 110px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  transform-origin: top center; opacity: 0; transform: translateY(-8px) scale(.97);
+  transition: opacity .22s var(--ease), transform .32s var(--nb-spring);
+}
+.nb[data-open="true"] .nb-panel { opacity: 1; transform: none; }
+.nb-panel nav:focus { outline: none; }
+.nb-plist { list-style: none; margin: 0; padding: 0; }
+.nb-plist li { opacity: 0; transform: translateY(-4px); transition: opacity .3s var(--ease), transform .35s var(--ease); transition-delay: calc(var(--i, 0) * 35ms + 40ms); }
+.nb[data-open="true"] .nb-plist li { opacity: 1; transform: none; }
+.nb-plink {
+  display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 16px;
+  font-size: 16px; font-weight: 500; color: #d6d6d8; text-decoration: none;
+  transition: background-color .15s var(--ease), color .15s var(--ease);
+}
+.nb-plink svg { width: 16px; height: 16px; color: var(--nb-dim); flex-shrink: 0; }
+.nb-plink::after { content: ""; margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--nb-ink); opacity: 0; transform: scale(.4); transition: opacity .2s, transform .3s var(--nb-spring); }
+.nb-plink:hover { background: rgba(255, 255, 255, .06); color: var(--nb-ink); }
+.nb-plink[aria-current] { background: rgba(255, 255, 255, .08); color: var(--nb-ink); }
+.nb-plink[aria-current] svg { color: var(--nb-ink); }
+.nb-plink[aria-current]::after { opacity: 1; transform: none; }
+.nb-pfoot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; margin-top: 6px; padding: 10px 6px 4px; border-top: 1px solid var(--border); }
+.nb-gh-wide, .nb-cta-wide { height: 44px; justify-content: center; }
+.nb-gh-wide { padding: 0 16px; }
+.nb-cta-wide { padding-left: 18px; }
+
+/* anchor targets clear the fixed bar */
+#problem, #answer, #how, #anti, #play, #board, #docs, #live { scroll-margin-top: 92px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1080px) {
+  .nb-links { display: none; }
+  .nb-burger { display: inline-block; }
+  .nb-right { gap: 8px; }
+}
+@media (min-width: 1081px) {
+  .nb-panel { display: none !important; }
+}
+@media (max-width: 560px) {
+  .nb { padding: 14px 10px 0; }
+  .nb[data-scrolled="true"] { padding-top: 10px; }
+  .nb-bar { height: 60px; }
+  .nb[data-scrolled="true"] .nb-bar, .nb[data-open="true"] .nb-bar { height: 56px; padding: 0 7px 0 10px; }
+  .nb-right > .nb-gh { display: none; }
+  .nb-right > .nb-cta { height: 34px; font-size: 13px; padding-left: 13px; }
+  .nb-right > .nb-cta[aria-disabled="true"] { padding: 0 6px 0 12px; }
+  .nb-right > .nb-cta .nb-cta-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nb-right > .nb-cta .nb-cta-short { display: inline; }
+  .nb-right > .nb-cta .nb-cta-arrow { width: 22px; height: 22px; }
+  .nb-panel { max-height: calc(100dvh - 96px); }
+}
+
+/* ---------- reduced motion: instant states, no transforms ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .nb, .nb *, .nb *::before, .nb *::after { transition: none !important; animation: none !important; }
+  .nb-ind, .nb-ind.on { transform: translateX(var(--x, 0px)); }
+  .nb-gh:hover, .nb-cta:hover, .nb-cta:hover .nb-cta-arrow, .nb-brand:hover .nb-mark-ring, .nb-brand:focus-visible .nb-mark-ring { transform: none; }
+  .nb-panel, .nb-plist li { transform: none; }
+}

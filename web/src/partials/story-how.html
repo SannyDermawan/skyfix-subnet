@@ -1,0 +1,73 @@
+  <!-- 3. How the subnet works -->
+  <section class="band st-sec st-how" id="how" aria-labelledby="howTitle">
+    <header class="st-head">
+      <p class="st-kicker reveal">How the subnet works</p>
+      <h2 class="st-h2 reveal" id="howTitle">Many models compete.<br>The most accurate gets paid.</h2>
+    </header>
+
+    <div class="st-flow" id="stFlow">
+      <div class="st-rail" id="stRail" aria-hidden="true"><i id="stRailFill"></i></div>
+      <span class="st-packet" id="stPacket" aria-hidden="true"></span>
+      <span class="st-packet ghost" id="stPacket2" aria-hidden="true"></span>
+      <ol class="st-steps">
+        <li class="st-step" data-step="0">
+          <span class="st-node" aria-hidden="true">1</span>
+          <div class="st-card glass">
+            <div class="st-mini" data-mini="0" aria-hidden="true"></div>
+            <h3>Validator makes a secret task</h3>
+            <p>Cuts a photo from fresh aerial imagery. Only it knows where.</p>
+          </div>
+        </li>
+        <li class="st-step" data-step="1">
+          <span class="st-node" aria-hidden="true">2</span>
+          <div class="st-card glass">
+            <div class="st-mini" data-mini="1" aria-hidden="true"></div>
+            <h3>Miners answer with lat/lon</h3>
+            <p>Each miner sends its best guess of where the photo was taken.</p>
+          </div>
+        </li>
+        <li class="st-step" data-step="2">
+          <span class="st-node" aria-hidden="true">3</span>
+          <div class="st-card glass">
+            <div class="st-mini" data-mini="2" aria-hidden="true"></div>
+            <h3>Error measured in metres</h3>
+            <p>The validator checks each guess against the hidden key.</p>
+          </div>
+        </li>
+        <li class="st-step" data-step="3">
+          <span class="st-node" aria-hidden="true">4</span>
+          <div class="st-card glass">
+            <div class="st-mini" data-mini="3" aria-hidden="true"></div>
+            <h3>Better miners earn more TAO</h3>
+            <p>Scores become weights on chain. Weights become rewards.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="st-foot" id="howFoot"></p>
+    </div>
+
+    <div class="glass st-score reveal" id="stScore">
+      <div class="st-score-l">
+        <p class="st-kicker">Try the score</p>
+        <label class="st-score-q" for="missSlider">How far off is the guess?</label>
+        <div class="st-score-big"><span id="missS">0.37</span><small>score</small></div>
+        <div class="st-range">
+          <input type="range" id="missSlider" min="0" max="300" step="1" value="30" aria-describedby="missHelp">
+          <div class="st-ticks" aria-hidden="true"><span>0</span><span>100</span><span>200</span><span>300 m</span></div>
+        </div>
+        <p class="st-score-m"><b id="missM">30 m</b> off</p>
+        <p class="st-help" id="missHelp">score = exp(−m/30): 0 m = 1.0, 30 m off ≈ 0.37, 100 m ≈ 0.04.</p>
+      </div>
+      <div class="st-score-r">
+        <svg class="st-curve" id="stCurve" viewBox="0 0 520 250" aria-hidden="true"></svg>
+        <div class="st-medians" id="stMedians"></div>
+      </div>
+    </div>
+    <details class="st-more reveal">
+      <summary>The exact formula</summary>
+      <div class="st-more-body">
+        <p><code>s = 0.9·exp(−e/30) + 0.1·honesty</code></p>
+        <p><code>e</code> is the error in metres. <code>honesty</code> is a small bonus for a well-sized confidence radius (a penalty if a tight radius is wrong). Late or broken answers score 0. Each miner keeps a moving average; weights are the squared average, normalised. Full write-up: <a class="docLink" href="#how" data-doc="docs/MECHANISM.md">MECHANISM.md</a>.</p>
+      </div>
+    </details>
+  </section>

@@ -11,17 +11,11 @@
 <!--STYLE-->
 </head>
 <body data-hero="a">
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 <a class="skip" href="#live">Skip to live panel</a>
-<header class="nav">
-  <a class="brand" href="#top" aria-label="Skyfix home">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
-    <span>Skyfix</span>
-  </a>
-  <nav class="pill" aria-label="Sections">
-    <a href="#how">How it works</a><a href="#live">Live</a><a href="#anti">Anti-gaming</a><a href="#docs">Docs</a>
-  </nav>
-  <a class="btn-ghost" id="testnetBtn" href="#" target="_blank" rel="noopener">View on testnet</a>
-</header>
+<!--PARTIAL:nav-->
+
 
 <main id="top">
   <section class="hero" aria-labelledby="heroTitle">
@@ -52,6 +46,7 @@
             </div>
           </div>
         </header>
+        <div class="auto-bar" id="autoBar" aria-hidden="true"><i></i></div>
         <div class="live-body">
           <figure class="query">
             <img id="queryImg" alt="Drone-like query photo for this task">
@@ -73,105 +68,15 @@
     </div>
   </section>
 
-  <section class="band" id="board" aria-labelledby="boardTitle">
-    <div class="sec-head">
-      <h2 id="boardTitle">Leaderboard</h2>
-      <p id="boardNote" class="muted"></p>
-    </div>
-    <div class="glass table-wrap">
-      <table class="lb">
-        <thead><tr><th>UID</th><th>Model</th><th class="num">Median error</th><th class="num">Within 30 m</th><th class="num">Score credit</th><th class="num">Weight on chain</th></tr></thead>
-        <tbody id="lbBody"></tbody>
-      </table>
-    </div>
-    <div class="grid2">
-      <div class="glass pad">
-        <h3>Median error per day</h3>
-        <div id="dailyChart" class="chart"></div>
-      </div>
-      <div class="glass pad">
-        <h3>Weights set on chain</h3>
-        <ul id="txList" class="txs"></ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="how" aria-labelledby="howTitle">
-    <div class="sec-head"><h2 id="howTitle">How it works</h2><p class="muted">One round, three steps. Cheap to check, hard to fake.</p></div>
-    <div class="grid3">
-      <div class="glass step">
-        <div class="mini mini-task"><div class="mini-photo"></div><div class="mini-map"><span></span></div></div>
-        <h3><span class="n">1</span> Validator makes a fresh task</h3>
-        <p>Cuts a drone-like photo from NAIP aerial imagery of a different year, rotates it, tilts it, adds haze and clouds. The seed mixes a validator secret with the latest block hash.</p>
-      </div>
-      <div class="glass step">
-        <div class="mini mini-guess"><span class="g g1"></span><span class="g g2"></span><span class="g g3"></span><span class="k"></span></div>
-        <h3><span class="n">2</span> Miners answer lat, lon, radius</h3>
-        <p>Every miner gets the same photo and map over HTTP, signed with btauth/1. Any model is allowed. Two open baselines ship with the repo.</p>
-      </div>
-      <div class="glass step">
-        <div class="mini mini-score"><div class="bar"><i style="width:92%"></i></div><div class="bar"><i style="width:41%"></i></div><div class="bar"><i style="width:6%"></i></div></div>
-        <h3><span class="n">3</span> Score in metres, weights to chain</h3>
-        <p>Score = exp(−error / 30 m), plus a small bonus for honest confidence. A moving average becomes weights, sent with set_weights.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="anti" aria-labelledby="antiTitle">
-    <div class="sec-head"><h2 id="antiTitle">Anti-gaming, tested</h2><p class="muted" id="simNote"></p></div>
-    <div class="grid2 anti">
-      <div class="glass pad">
-        <h3>Final weight per miner</h3>
-        <div id="simBars" class="chart"></div>
-      </div>
-      <div class="glass pad">
-        <h3>Score EMA over the run</h3>
-        <div id="simLines" class="chart"></div>
-      </div>
-    </div>
-    <div class="glass table-wrap">
-      <table class="lb sim">
-        <thead><tr><th>Miner</th><th>Attack</th><th>Defence</th><th class="num">Mode A score</th><th class="num">Mode B score</th><th class="num">First rule</th><th class="num">Weight (v1.1)</th></tr></thead>
-        <tbody id="simBody"></tbody>
-      </table>
-    </div>
-    <div class="grid3 facts" id="cfFacts"></div>
-  </section>
-
-  <section class="band" id="docs" aria-labelledby="docsTitle">
-    <div class="sec-head"><h2 id="docsTitle">For whom, and the API</h2><p class="muted">Civil drones only: delivery, farming, inspection, disaster mapping.</p></div>
-    <div class="grid2">
-      <div class="glass pad">
-        <h3>Who needs a GPS backup</h3>
-        <ul class="plain">
-          <li><b>Delivery operators</b> keep a position fix when GPS is jammed near airports or borders.</li>
-          <li><b>Farm drones</b> spraying and mapping fields, a growing market in Indonesia.</li>
-          <li><b>Infrastructure inspection</b> along pipelines and power lines.</li>
-          <li><b>Disaster mapping</b> where ground stations are down.</li>
-        </ul>
-        <p class="muted small">Plan: a paid localization API on the validator gateway plus an open benchmark. Revenue buys subnet alpha, which strengthens miner incentives.</p>
-      </div>
-      <div class="glass pad code">
-        <h3>POST /v1/localize</h3>
-<pre><code>{ "task_id": "7f69e1c8ec243ed8",
-  "query_jpeg_b64": "…",   // ≤ 512 px
-  "map_jpeg_b64": "…",     // ≤ 2048 px, north up
-  "map_bounds": [min_lon, min_lat, max_lon, max_lat],
-  "deadline_ms": 12000 }
-
-→ { "task_id": "7f69e1c8ec243ed8",
-    "lat": 39.7411, "lon": -104.9935,
-    "radius_m": 15, "model": "dinov2s-sift", "version": 1 }</code></pre>
-        <p class="muted small">Signed with bt.http_auth (btauth/1): hotkey signature, receiver binding, 10 s freshness, replay store.</p>
-      </div>
-    </div>
-  </section>
+<!--PARTIAL:story-problem-answer-->
+<!--PARTIAL:story-how-->
+<!--PARTIAL:sections-->
 </main>
 
 <footer class="foot">
   <div class="foot-row">
     <div><b>Skyfix</b> — a Bittensor subnet that pays the most accurate visual localization model.</div>
-    <nav aria-label="Links"><a id="ghLink" href="#">GitHub</a><a id="videoLink" href="#">Video</a><a href="#docs">Docs</a><span id="footNet">NetUID pending</span></nav>
+    <nav aria-label="Links"><a id="ghLink" href="#">GitHub</a><a id="videoLink" href="#">Video</a><a id="docsLink" href="#">Docs</a><span id="footNet">NetUID pending</span></nav>
   </div>
   <p class="small muted">MIT licence. Imagery: USDA NAIP (public domain; USDA FPAC Business Center, Geospatial Enterprise Operations) via Microsoft Planetary Computer. Model: DINOv2 (Apache-2.0). Font: Inter Tight (OFL). Problem inspired by Colpero (Colosseum). Testnet demo, not a financial product. Built for Bittensor Global Hackathon 2026.</p>
 </footer>

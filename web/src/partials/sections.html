@@ -1,0 +1,175 @@
+  <!-- 4. Anti-cheat -->
+  <section class="band sx" id="anti" aria-labelledby="antiTitle">
+    <header class="sx-head">
+      <p class="sx-kicker reveal">Anti-cheat</p>
+      <h2 id="antiTitle" class="reveal">Why it can't be gamed</h2>
+      <p class="sx-lead reveal" id="antiLead">We attacked our own subnet with cheaters. Here's who got paid.</p>
+    </header>
+
+    <div class="race-card glass reveal" id="raceCard">
+      <div class="race-top">
+        <div class="seg" role="radiogroup" aria-label="Scoring rule">
+          <button type="button" role="radio" id="ruleOld" aria-checked="false" data-rule="old">Our first rule</button>
+          <button type="button" role="radio" id="ruleNew" aria-checked="true" data-rule="new">Final rule (v1.1)</button>
+          <i class="seg-thumb" aria-hidden="true"></i>
+        </div>
+        <div class="split" aria-live="polite">
+          <div class="split-bar" aria-hidden="true"><i class="split-h"></i><i class="split-a"></i></div>
+          <div class="split-legend">
+            <span><i class="dot honest"></i>Honest miners <b id="splitH">0%</b></span>
+            <span><i class="dot attacker"></i>Cheaters <b id="splitA">0%</b></span>
+          </div>
+        </div>
+      </div>
+      <p class="race-take" id="raceTake" aria-live="polite"></p>
+      <div class="race" id="race" role="list" aria-label="Share of on-chain weight per miner"></div>
+      <p class="race-foot" id="raceFoot"></p>
+    </div>
+
+    <div class="facts3" id="antiFacts"></div>
+
+    <details class="sx-more reveal">
+      <summary><span>Full results: every miner, every rule, and the moving average over time</span></summary>
+      <div class="sx-more-body">
+        <div class="table-wrap"><table class="lb sim sx-table">
+          <thead><tr><th>Miner</th><th>Attack</th><th>Defence</th><th class="num">Mode A score</th><th class="num">Mode B score</th><th class="num">First rule</th><th class="num">No twin split</th><th class="num">Public tasks only</th><th class="num">Weight (v1.1)</th></tr></thead>
+          <tbody id="simBody"></tbody>
+        </table></div>
+        <h3 class="sx-sub">Moving average of each miner's score, task by task</h3>
+        <div class="ema-chart" id="emaChart"></div>
+        <p class="small muted" id="simSource"></p>
+        <p class="small"><a href="#" class="docLink sx-link" data-doc="docs/MECHANISM.md">Read the full mechanism (MECHANISM.md) →</a></p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 5. Play -->
+  <section class="band sx" id="play" aria-labelledby="playTitle">
+    <header class="sx-head">
+      <p class="sx-kicker reveal">Your turn</p>
+      <h2 id="playTitle" class="reveal">Can you beat the miners?</h2>
+      <p class="sx-lead reveal">Three real tasks. Find the drone photo on the map and click its centre.</p>
+    </header>
+
+    <div class="game glass reveal" id="game">
+      <div class="g-side">
+        <div class="g-rounds" id="gRounds" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="g-label">Round <b id="gRound">1</b> of 3</p>
+        <figure class="g-photo">
+          <div class="g-photo-frame"><img id="gPhoto" alt="Drone photo to find on the map"></div>
+          <figcaption id="gPhotoCap">Drone photo</figcaption>
+        </figure>
+        <div class="g-score" aria-live="polite">
+          <div class="g-row you"><span>You</span><div class="g-bar"><i id="gYouBar"></i></div><b id="gYou">0</b></div>
+          <div class="g-row bot"><span>Best miner</span><div class="g-bar"><i id="gBotBar"></i></div><b id="gBot">0</b></div>
+        </div>
+        <p class="g-msg" id="gMsg" aria-live="polite">Click on the map where you think the photo was taken.</p>
+        <button type="button" class="sx-btn" id="gNext" hidden>Next round →</button>
+      </div>
+      <div class="g-mapcol">
+        <div class="g-map" id="gMap" tabindex="0" role="application" aria-label="Map. Move with arrow keys, press Enter to place your guess.">
+          <div class="g-zoom" id="gZoom">
+            <img id="gMapImg" alt="Aerial map to search">
+            <svg id="gSvg" class="g-svg" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+          </div>
+          <div class="g-cursor" id="gCursor" aria-hidden="true"></div>
+          <div class="g-loupe" id="gLoupe" aria-hidden="true"></div>
+          <div class="g-end" id="gEnd" hidden>
+            <p class="sx-kicker">Final score</p>
+            <h3 id="gEndTitle"></h3>
+            <div class="g-end-nums"><div><span>You</span><b id="gEndYou">0</b></div><div class="vs">vs</div><div><span>Best miner</span><b id="gEndBot">0</b></div></div>
+            <ol class="g-end-list" id="gEndList"></ol>
+            <button type="button" class="sx-btn primary" id="gAgain">Play again</button>
+          </div>
+        </div>
+        <p class="g-note small" id="gNote">Score per round = 100 × exp(−metres off ÷ 30). Best miner = the closest of the miners on that exact task in our localnet run.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Live numbers -->
+  <section class="band sx" id="board" aria-labelledby="boardTitle">
+    <header class="sx-head">
+      <p class="sx-kicker reveal" id="boardKicker">Localnet demo run</p>
+      <h2 id="boardTitle" class="reveal">Who's earning</h2>
+      <p class="sx-lead reveal">Validators turn scores into <b>weights</b> on chain. A bigger weight means a bigger share of the TAO the subnet pays out.</p>
+    </header>
+    <div class="board-stats reveal" id="boardStats"></div>
+    <div class="mcards" id="minerCards"></div>
+    <details class="sx-more reveal">
+      <summary><span>Full leaderboard and the weights set on chain</span></summary>
+      <div class="sx-more-body">
+        <div class="table-wrap"><table class="lb sx-table">
+          <thead><tr><th>Rank</th><th>UID</th><th>Model</th><th class="num">Tasks</th><th class="num">Median error</th><th class="num">Within 30 m</th><th class="num">Mean score</th><th class="num">Median time</th><th class="num">Latest weight</th></tr></thead>
+          <tbody id="lbBody"></tbody>
+        </table></div>
+        <h3 class="sx-sub">set_weights transactions</h3>
+        <ul id="txList" class="sx-txs"></ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- 7. Business -->
+  <section class="band sx" id="docs" aria-labelledby="bizTitle">
+    <header class="sx-head">
+      <p class="sx-kicker reveal">Who would pay for this</p>
+      <h2 id="bizTitle" class="reveal">A position check for drones<br><span>when GPS can't be trusted.</span></h2>
+    </header>
+    <div class="uses">
+      <article class="glass use tilt reveal">
+        <div class="use-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><circle cx="36" cy="12" r="5"/><path d="M16 15l6 5h4l6-5"/><rect x="19" y="20" width="10" height="7" rx="2"/><path class="ico-drop" d="M24 27v6"/><rect class="ico-drop" x="19" y="33" width="10" height="8" rx="1.5"/></g></svg></div>
+        <h3>Delivery &amp; inspection fleets</h3>
+        <p>Keep drones on course near airports, borders or pipelines where GPS is jammed or weak.</p>
+      </article>
+      <article class="glass use tilt reveal">
+        <div class="use-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z"/><path class="ico-check" d="M17 24l5 5 9-10" stroke-linecap="round"/></g></svg></div>
+        <h3>Defence &amp; public safety</h3>
+        <p>A camera-only position check that still works when GPS is spoofed, for search and rescue or patrol.</p>
+      </article>
+      <article class="glass use tilt reveal">
+        <div class="use-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 38l12-6 12 6 12-6V10l-12 6-12-6-12 6z" stroke-linejoin="round"/><path d="M18 10v22M30 16v22"/><path class="ico-pin" d="M24 21c0-3 2-4 2-6a2 2 0 10-4 0c0 2 2 3 2 6z"/></g></svg></div>
+        <h3>Mapping &amp; agritech</h3>
+        <p>Pin survey and spraying photos to the right field, even with cheap GPS or none.</p>
+      </article>
+      <article class="glass use tilt reveal">
+        <div class="use-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="12" y="14" width="24" height="18" rx="4"/><circle class="ico-eye" cx="19" cy="23" r="2.5"/><circle class="ico-eye" cx="29" cy="23" r="2.5"/><path d="M24 14V8M21 8h6M8 22v4M40 22v4M18 32v6M30 32v6"/></g></svg></div>
+        <h3>Robotics &amp; autonomy APIs</h3>
+        <p>One API call: send a photo and a map, get back latitude, longitude and an error radius.</p>
+      </article>
+    </div>
+
+    <div class="money glass reveal" id="money">
+      <div class="money-flow" aria-hidden="true">
+        <div class="mf-node"><span>Customer</span></div>
+        <div class="mf-line"><i></i><em>pays per query</em></div>
+        <div class="mf-node key"><span>Skyfix API</span></div>
+        <div class="mf-line"><i></i><em>runs the best model</em></div>
+        <div class="mf-node"><span>Subnet miners</span></div>
+      </div>
+      <p class="money-text"><b>How revenue works:</b> API customers pay per localization query. The subnet keeps buying the best model, because better miners earn more TAO.</p>
+    </div>
+
+    <details class="sx-more reveal">
+      <summary><span>The API in one request</span> <em class="sx-ex">Example</em></summary>
+      <div class="sx-more-body">
+        <p class="small muted">Illustration of the planned API (contoh). Values are made up to show the shape; the miner protocol behind it is real.</p>
+<pre class="sx-code"><code><span class="c">// request</span>
+POST /v1/localize
+{
+  "query_jpeg_b64": "/9j/4AAQ…",
+  "map_jpeg_b64":   "/9j/4AAQ…",
+  "map_bounds": [-119.749, 36.732, -119.736, 36.743],
+  "deadline_ms": 12000
+}
+
+<span class="c">// response</span>
+{
+  "lat": 36.7382,
+  "lon": -119.7455,
+  "radius_m": 15,
+  "model": "best-miner"
+}</code></pre>
+        <p class="small"><a href="#" class="docLink sx-link" data-doc="README.md">README →</a> &nbsp; <a href="#" class="docLink sx-link" data-doc="docs/MECHANISM.md">MECHANISM.md →</a></p>
+      </div>
+    </details>
+  </section>

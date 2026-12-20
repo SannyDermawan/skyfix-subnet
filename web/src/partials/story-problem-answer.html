@@ -1,0 +1,107 @@
+  <!-- 1. Problem -->
+  <section class="band st-sec st-problem" id="problem" aria-labelledby="pTitle">
+    <div class="st-split">
+      <div class="st-copy">
+        <p class="st-kicker reveal">The problem</p>
+        <h2 class="st-h2 reveal" id="pTitle">GPS can be jammed or spoofed.</h2>
+        <p class="st-lead reveal">Then a drone doesn't know where it is. Its camera can still see the ground.</p>
+        <div class="st-actions reveal">
+          <button class="st-btn primary" id="jamBtn" type="button" aria-pressed="false" aria-controls="sceneProblem">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.2a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6ZM4.6 8.8a4.8 4.8 0 0 1 6.8 0M2.2 6.3a8.2 8.2 0 0 1 11.6 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="st-slash" d="M2.5 2.5l11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span id="jamLabel">Jam GPS</span>
+          </button>
+          <span class="st-hint" id="jamHint">Try it: the camera fix stays on course.</span>
+        </div>
+      </div>
+
+      <div class="glass st-scene tilt reveal" id="sceneProblem" role="img" aria-label="Illustration: a drone flies a path. When GPS is jammed, the GPS position wanders off while the camera-based position stays on the true path.">
+        <svg class="st-scene-svg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="stVig" cx="50%" cy="50%" r="70%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".85"/></radialGradient>
+            <radialGradient id="stJamTint" cx="78%" cy="76%" r="75%"><stop offset="0%" stop-color="#e57d6b" stop-opacity=".22"/><stop offset="100%" stop-color="#e57d6b" stop-opacity="0"/></radialGradient>
+            <pattern id="stGrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+          </defs>
+          <image id="stProbMap" x="-40" y="-150" width="720" height="720" preserveAspectRatio="xMidYMid slice" opacity=".34"/>
+          <rect width="640" height="420" fill="url(#stGrid)"/>
+          <rect width="640" height="420" fill="url(#stVig)"/>
+          <rect class="st-jamtint" width="640" height="420" fill="url(#stJamTint)"/>
+          <g class="st-jammer" transform="translate(548 352)">
+            <circle class="st-ring r1" r="30"/><circle class="st-ring r2" r="30"/><circle class="st-ring r3" r="30"/>
+            <path d="M0 -14 L-8 10 M0 -14 L8 10 M-5 2 H5" stroke="#e57d6b" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <circle cy="-16" r="3" fill="#e57d6b"/>
+            <text y="30" text-anchor="middle" class="st-svg-tag coral">jammer</text>
+          </g>
+          <path id="stTruePath" d="M-40 360 C 70 340, 120 250, 210 236 S 330 270, 390 196 S 480 70, 590 86 S 690 120, 720 100" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.6" stroke-dasharray="5 8"/>
+          <polyline id="stCamTrail" fill="none" stroke="#5ec8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".85"/>
+          <polyline id="stGpsTrail" fill="none" stroke="#e8b45a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5" stroke-opacity=".9"/>
+          <g id="stFoot"><rect x="-34" y="-34" width="68" height="68" rx="3" fill="#5ec8b8" fill-opacity=".1" stroke="#5ec8b8" stroke-opacity=".75" stroke-dasharray="4 4"/><path d="M-34 -22V-34H-22M22 -34H34V-22M34 22V34H22M-22 34H-34V22" fill="none" stroke="#5ec8b8" stroke-width="2.2"/></g>
+          <g id="stGps"><line id="stGpsLink" x1="0" y1="0" x2="0" y2="0" stroke="#e8b45a" stroke-opacity=".5" stroke-dasharray="3 4"/><g id="stGpsDot"><circle class="st-gps-halo" r="15" fill="#e8b45a" fill-opacity=".16"/><circle r="6.5" fill="#e8b45a" stroke="#000" stroke-width="2"/><text x="12" y="-10" class="st-svg-tag amber" id="stGpsTxt">GPS</text></g></g>
+          <g id="stDrone">
+            <g class="st-drone-body">
+              <path d="M-13 -13 L13 13 M13 -13 L-13 13" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+              <g class="st-rotor" transform="translate(-13 -13)"><circle r="7.5" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".5"/><path class="st-blade" d="M-6 0H6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>
+              <g class="st-rotor" transform="translate(13 -13)"><circle r="7.5" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".5"/><path class="st-blade" d="M-6 0H6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>
+              <g class="st-rotor" transform="translate(13 13)"><circle r="7.5" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".5"/><path class="st-blade" d="M-6 0H6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>
+              <g class="st-rotor" transform="translate(-13 13)"><circle r="7.5" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".5"/><path class="st-blade" d="M-6 0H6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>
+              <rect x="-6" y="-6" width="12" height="12" rx="3" fill="#fff"/>
+              <circle r="2.4" fill="#5ec8b8"/>
+            </g>
+            <text x="22" y="30" class="st-svg-tag teal">camera fix</text>
+          </g>
+        </svg>
+        <div class="st-hud" aria-hidden="true">
+          <div class="st-hud-row gps"><i></i><span>GPS</span><b id="stGpsState">Locked</b></div>
+          <div class="st-hud-row cam"><i></i><span>Camera</span><b>On track</b></div>
+        </div>
+        <div class="st-alert" id="stAlert" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8 15 14H1L8 1.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.2v3.6M8 11.6v.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>GPS jammed: position is wrong</div>
+        <span class="st-illus">Illustration</span>
+        <p class="st-sr" aria-live="polite" id="jamLive"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The answer -->
+  <section class="band st-sec st-answer" id="answer" aria-labelledby="aTitle">
+    <div class="st-split flip">
+      <div class="st-copy">
+        <p class="st-kicker reveal">The fix</p>
+        <h2 class="st-h2 reveal" id="aTitle">Skyfix: match what the camera sees to a map.</h2>
+        <p class="st-lead reveal">Find the photo on an aerial map and the drone knows where it is. No signal needed.</p>
+        <div class="st-metric reveal" aria-live="polite">
+          <b id="ansErr">—</b>
+          <span id="ansErrNote">best miner's error on this real task</span>
+        </div>
+      </div>
+
+      <div class="glass st-stage reveal" id="matchBox" aria-labelledby="aTitle">
+        <div class="st-stage-top">
+          <ol class="st-phases" id="matchPhases" aria-hidden="true"><li>Camera photo</li><li>Search the map</li><li>Found it</li></ol>
+          <div class="st-stage-btns">
+            <button class="st-chip" id="peekBtn" type="button" aria-pressed="false">Peek under photo</button>
+            <button class="st-chip" id="replayMatch" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay</button>
+          </div>
+        </div>
+        <div class="st-stage-grid">
+          <figure class="st-photo">
+            <div class="st-photo-frame" id="matchPhotoFrame"><img id="matchPhoto" alt="Drone-like photo from a real validator task"><i class="st-scan" aria-hidden="true"></i></div>
+            <figcaption>What the camera sees</figcaption>
+          </figure>
+          <div class="st-arrow" aria-hidden="true"><svg viewBox="0 0 40 12"><path d="M0 6h34M29 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <figure class="st-mapfig">
+            <div class="st-map" id="matchMapWrap">
+              <img id="matchMap" alt="Reference aerial map, 1.2 km square, north up">
+              <img id="matchFly" class="st-fly" alt="" aria-hidden="true">
+              <svg class="st-map-svg" id="matchSvg" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+              <span class="st-reticle" id="matchReticle" aria-hidden="true"></span>
+              <span class="st-pinlabel" id="matchLabel" aria-hidden="true"></span>
+            </div>
+            <figcaption id="matchCap">Reference map · 1.2 km · north up</figcaption>
+          </figure>
+        </div>
+        <div class="st-picker-wrap">
+          <span class="st-picker-lab">Real tasks from our run</span>
+          <div class="st-picker" id="matchPicker" role="group" aria-label="Pick a real task to replay"></div>
+        </div>
+      </div>
+    </div>
+  </section>

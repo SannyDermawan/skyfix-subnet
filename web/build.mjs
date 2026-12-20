@@ -89,15 +89,19 @@ const benchSlim = bench ? { generated_at: bench.generated_at, n_tasks: bench.n_t
 const DATA = { config, live, runs: runSummaries, sim, bench: benchSlim, built_at: new Date().toISOString() };
 
 // ---- assemble ----
-let html = fs.readFileSync(path.join(here, "src/index.html"), "utf8");
-let css = fs.readFileSync(path.join(here, "src/style.css"), "utf8");
-const js = fs.readFileSync(path.join(here, "src/app.js"), "utf8");
+const src = path.join(here, "src");
+let html = fs.readFileSync(path.join(src, "index.html"), "utf8")
+  .replace(/<!--PARTIAL:([\w-]+)-->/g, (_, n) => fs.readFileSync(path.join(src, "partials", n + ".html"), "utf8"));
+const ORDER = ["base", "core", "nav", "story", "sections"];
+const pick = (dir, ext) => ORDER.map((n) => path.join(src, dir, `${n}.${ext}`)).filter((f) => fs.existsSync(f));
+let css = pick("css", "css").map((f) => fs.readFileSync(f, "utf8")).join("\n");
+const js = pick("js", "js").map((f) => `/* ${path.basename(f)} */\n` + fs.readFileSync(f, "utf8")).join("\n");
 const fontPath = path.join(here, "public/fonts/InterTight-latin-var.woff2");
 if (single) css = css.replace('url("/fonts/InterTight-latin-var.woff2")', `url(data:font/woff2;base64,${fs.readFileSync(fontPath).toString("base64")})`);
 const json = JSON.stringify(DATA).replace(/</g, "\\u003c");
-html = html.replace("<!--STYLE-->", `<style>\n${css}\n</style>`)
-  .replace("<!--DATA-->", `<script>window.SKYFIX_DATA=${json};</script>`)
-  .replace("<!--SCRIPT-->", `<script>\n${js}\n</script>`);
+html = html.replace("<!--STYLE-->", () => `<style>\n${css}\n</style>`)
+  .replace("<!--DATA-->", () => `<script>window.SKYFIX_DATA=${json};</script>`)
+  .replace("<!--SCRIPT-->", () => `<script>\n${js}\n</script>`);
 fs.mkdirSync(path.join(out, "fonts"), { recursive: true });
 fs.copyFileSync(fontPath, path.join(out, "fonts/InterTight-latin-var.woff2"));
 fs.writeFileSync(path.join(out, single ? "single.html" : "index.html"), html);

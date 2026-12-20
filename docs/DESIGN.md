@@ -80,3 +80,9 @@ Kontras: teks utama #ededed dan teks redup #9a9a9a di atas hitam (rasio kontras 
 ### Render Chromium sungguhan (20 Des, sore)
 
 Setelah jaringan mengizinkan `cdn.playwright.dev`, Chromium headless (Playwright 1.63) bisa dipasang. Render asli di 1440×900 dan 1366×768 (`docs/qa/final-*.png`) menampilkan blur kaca, judul bergradasi, kartu samping miring, dan animasi; tidak ada error JavaScript. Perbaikan dari render ini: horizon tidak lagi terpotong tajam di bawah hero (diberi mask memudar), judul seksi tidak tertutup navbar saat lompat lewat menu, dan tabel simulasi muat tanpa scroll ke samping di 1440 px.
+
+## v2 landing page (20 Dec)
+
+The page now reads as a story a judge can skim in under a minute: hero + live panel → the GPS problem (animated, labelled "Illustration") → how Skyfix answers (a real task animates onto its map) → how the subnet works (4 steps + a score slider) → why it can't be gamed (animated weight bars, first rule vs v1.1, from `data/attack-sim.json`) → a 3-round game on real tasks → who's earning (localnet demo run) → who would pay. Tables, formulas and tx lists sit in collapsed `<details>`.
+
+Source layout: `web/src/index.html` (hero, live panel, footer) with partials in `web/src/partials/`, CSS in `web/src/css/` (base, nav, story, sections) and JS in `web/src/js/` (core exposes `window.SKY`; nav, story and sections build on it). `node build.mjs` stitches them into one file. The navbar follows the agenteco-multichain pattern (transparent bar that condenses into a pill, sliding active indicator, mobile sheet). All motion respects `prefers-reduced-motion`. Checked in Chromium 1440×900, 1366×768 and 390×844 with no JS errors.
