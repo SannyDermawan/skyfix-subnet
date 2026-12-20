@@ -29,11 +29,12 @@ GPS jamming and spoofing are a growing problem for civil drones. Skyfix turns ca
 
 **Testnet NetUID:** ⟨N⟩
 
-**Live dashboard:** ⟨Vercel link⟩
+**Live dashboard:** https://skyfix-six.vercel.app
 
 **Pitch deck:** docs/deck/Skyfix-deck.pdf (≤ 10 slides, in the repo; upload the PDF if the form asks)
 
-**Go-to-market (short):** Start with a localization API and an open benchmark for agricultural and mapping drone operators (Indonesia first), then infrastructure inspection. Revenue from API calls buys subnet alpha, strengthening miner incentives beyond emissions. Path to mainnet: several independent validators, a private real-flight test set, and a usage-priced gateway.
+**Go-to-market (short):**
+GPS interference is rising: GPS signal-loss events on airline flights grew 220% from 2021 to 2024 (IATA flight data, via EASA). Skyfix sells civil drone teams a camera-based position they can trust, starting with agricultural spraying and mapping operators in Indonesia, then inspection, delivery and disaster mapping (no military customers). Products: a localization API and batch georeferencing through a validator gateway that queries the top miners, plus a free open benchmark. Customers pay per photo or a monthly pilot fee; half of gateway revenue buys Skyfix alpha, so miners are paid by real demand beyond emissions. Roadmap: testnet and open benchmark (Jan 2027), 3–5 Indonesian pilots with real flights (Q1), paid gateway beta (Q2), mainnet once there are 3+ independent validators, a real-flight secret set and paying pilots (Q3 2027). Full plan with sources: docs/BUSINESS.md.
 
 **Prior work disclosure:** New project started for this hackathon (Dec 2026). Problem inspired by Colpero (Colosseum Crypto World's Fair); no Colpero code or data used.
 

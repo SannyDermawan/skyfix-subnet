@@ -32,9 +32,9 @@ Lu yang merekam suara. Narasi dalam bahasa Inggris karena juri internasional; ca
 
 ## 2:40–3:00 · Bisnis (20 dtk)
 
-**Layar:** seksi "For whom, and the API", lalu footer.
+**Layar:** seksi Business di dashboard: tiga angka "why now", kartu pelanggan, lalu diagram money loop dan roadmap.
 
-> The product is a localization API and an open benchmark for civil drones: delivery, farming, inspection, disaster mapping. Revenue buys subnet alpha. Validators are cheap, miners scale with better models. Skyfix: know where you are when GPS lies.
+> GPS signal-loss events on airline flights rose 220 percent from 2021 to 2024. Skyfix sells civil drone teams a position they can trust: farm spraying and mapping in Indonesia first, then inspection, delivery and disaster mapping. Customers pay a gateway per photo; half of that revenue buys Skyfix alpha, so miners are paid by real demand, not only emissions. Next: testnet in January, Indonesian pilots, then mainnet. Skyfix: know where you are when GPS lies.
 
 ## Catatan rekam
 

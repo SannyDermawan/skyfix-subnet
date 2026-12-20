@@ -91,7 +91,7 @@ the source cheater finish first (65.0%) and split the score of two honest miners
 right. Honest limit: Mode B is NAIP-only for now, so it only hides the *year*; a cheater who downloads every
 NAIP year can still gain. Private real drone imagery is the production fix.
 
-## Baseline miners (open source, CPU)
+## Baseline miners (CPU)
 
 | Miner | Median s/task | Mode A median error | Mode B median error | Within 30 m |
 |---|---|---|---|---|
@@ -105,6 +105,10 @@ each map). Errors are bimodal: when a baseline locks on, it is within a few metr
 "within 30 m" says more than the median, and why there is a lot of room for better models — which is the
 point of the subnet. DINOv2-small stays under the PRD target of 5 s per task on 2 CPU threads (max 4.4 s).
 
+
+## Business and go-to-market
+
+Who pays (civil drone teams, Indonesian agriculture first), how gateway revenue buys Skyfix alpha so miners earn beyond emissions, and a dated roadmap to mainnet, with sources: [docs/BUSINESS.md](docs/BUSINESS.md).
 
 ## Run it
 

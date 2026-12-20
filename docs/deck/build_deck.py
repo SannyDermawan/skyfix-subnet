@@ -73,9 +73,9 @@ slides = [
       <p>A Bittensor subnet where miners compete to locate drone photos on an aerial map, scored in metres.</p>
       <p class="muted">Bittensor Global Hackathon 2026 · Track 1: Build a Subnet · {e(net_line)}</p></div>"""),
     ("Market relevance · 15%", """<ul>
-      <li><b>GPS jamming and spoofing are real.</b> A drone that loses GPS can drift, crash or be pulled to a wrong place.</li>
-      <li><b>The camera is a backup.</b> Match the downward photo to an aerial map and you know where you are.</li>
-      <li><b>Civil buyers:</b> delivery operators, farm drones (spraying and mapping, big in Indonesia), pipeline and power-line inspection, disaster mapping. No military use.</li>
+      <li><b>GPS interference is rising.</b> GPS signal-loss events on airline flights +220% from 2021 to 2024 (IATA flight data, via EASA, Jun 2025). India logged 1,951 GNSS interference reports from Nov 2023 to Nov 2025 (Civil Aviation Ministry, via GPS World).</li>
+      <li><b>The camera is a backup a jammer can't touch.</b> Match the downward photo to an aerial map and you know where you are.</li>
+      <li><b>Civil buyers, Indonesia first:</b> farm spraying and mapping (Terra Drone + Yanmar: ~120 ag drones to Indonesia in 2025; Terra Agri: 200,000+ ha flown), then inspection and delivery, then disaster mapping. No military use.</li>
       <li>Problem inspired by Colpero (Colosseum winner). Their code is private and not used; Skyfix turns one team's model into an open competition.</li></ul>"""),
     ("How it works", f"""<div class="steps"><div><b>1 · Validator</b><p>Cuts a drone-like photo from NAIP imagery of another year, random rotation, scale, tilt, haze, clouds. Seed = HMAC(secret, block hash).</p></div>
       <div><b>2 · Miners</b><p>POST /v1/localize over HTTP, signed with btauth/1. Answer lat, lon, radius. Any model.</p></div>
@@ -106,14 +106,17 @@ slides = [
       <li>{e(bench_line)}</li>
       <li><b>Testnet:</b> {e(net_line)}. One-machine demo mode (--local-endpoints) stated openly.</li></ul>"""),
     ("Scalability and economics · 10%", """<ul>
-      <li><b>Validator is cheap:</b> task generation + haversine. Runs on CPU, ~3 GB RAM.</li>
-      <li><b>Miners scale with compute:</b> bigger backbones, GPUs, better retrieval and matching.</li>
-      <li><b>Revenue beyond emissions:</b> a paid localization API on the validator gateway; revenue buys subnet alpha.</li>
-      <li><b>Coverage grows:</b> more regions as open imagery allows; private real drone flights for Mode B.</li></ul>"""),
+      <li><b>Product:</b> a localization API and batch georeferencing for survey photos, served by a validator gateway that asks the top miners; plus a free open benchmark.</li>
+      <li><b>Revenue beyond emissions (plan):</b> customers pay per photo or a monthly pilot fee; half of gateway revenue buys Skyfix alpha, the rest runs the gateway and pays for real drone flights. 14 of 24 revenue-earning subnets already buy back alpha (SubConnect, Sep 2026).</li>
+      <li><b>Cheap to run:</b> the validator is CPU-only (~3 GB RAM); a baseline answer takes 2.7 s on 2 CPU threads. Compute is not the cost driver; imagery and real flights are.</li>
+      <li><b>Anti-gaming in production:</b> live customer queries are mixed with scored synthetic tasks, so miners can't tell them apart.</li></ul>"""),
     ("Go-to-market and roadmap · 10%", """<ul>
-      <li><b>Now:</b> open benchmark + API for agricultural and mapping drone operators (Indonesia first).</li>
-      <li><b>Next:</b> infrastructure inspection; SDK for flight controllers (position fix + confidence radius).</li>
-      <li><b>Mainnet path:</b> several independent validators (Yuma cuts outliers), private real-flight Mode B set, gateway with usage-based pricing.</li></ul>"""),
+      <li><b>Dec 2026 (done):</b> localnet subnet, 200-task attack test, dashboard.</li>
+      <li><b>Jan 2027:</b> testnet + open benchmark; hackathon submission.</li>
+      <li><b>Q1 2027:</b> 3–5 Indonesian pilots (ag service providers, university labs): free georeferencing for a season in return for real flights.</li>
+      <li><b>Q2 2027:</b> paid gateway beta, published pricing.</li>
+      <li><b>Q3 2027 mainnet,</b> once there are 3+ independent validators, a real-flight secret set and paying pilots.</li></ul>
+      <p class="muted">Full plan with sources: docs/BUSINESS.md</p>"""),
     ("What is honest about this demo", f"""<ul>
       <li>One operator runs validator and miners on one machine; production miners serve on their own public IP.</li>
       <li>Mode B is NAIP-only for now: it hides the source year. A cheater who downloads every NAIP year can still gain; real drone imagery is the real fix.</li>
