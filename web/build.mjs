@@ -92,7 +92,7 @@ const DATA = { config, live, runs: runSummaries, sim, bench: benchSlim, built_at
 const src = path.join(here, "src");
 let html = fs.readFileSync(path.join(src, "index.html"), "utf8")
   .replace(/<!--PARTIAL:([\w-]+)-->/g, (_, n) => fs.readFileSync(path.join(src, "partials", n + ".html"), "utf8"));
-const ORDER = ["base", "core", "nav", "story", "sections"];
+const ORDER = ["base", "core", "nav", "story", "sections", "faq"];
 const pick = (dir, ext) => ORDER.map((n) => path.join(src, dir, `${n}.${ext}`)).filter((f) => fs.existsSync(f));
 let css = pick("css", "css").map((f) => fs.readFileSync(f, "utf8")).join("\n");
 const js = pick("js", "js").map((f) => `/* ${path.basename(f)} */\n` + fs.readFileSync(f, "utf8")).join("\n");

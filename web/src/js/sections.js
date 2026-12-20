@@ -264,50 +264,40 @@
     if (valid.length < 3) { game.innerHTML = '<p class="muted" style="padding:20px">Not enough tasks in this build to play.</p>'; return; }
     const best = (s) => Object.entries(s.answers).filter(([, a]) => a.ok !== false && a.error_m != null && a.lat != null).sort((a, b) => a[1].error_m - b[1].error_m)[0];
 
-    /** First game: an easy, a medium and a hard task from different areas. Replays: random, still varied. */
-    function pickSet(first) {
-      const used = new Set(), out = [];
-      const take = (cands) => { const s = cands.find((x) => !used.has(x.area) && !out.includes(x)) || cands.find((x) => !out.includes(x)); if (s) { out.push(s); used.add(s.area); } };
-      if (first) {
-        const byErr = valid.slice().sort((a, b) => best(a)[1].error_m - best(b)[1].error_m);
-        take(byErr.filter((s) => s.mode === "A").concat(byErr)); // easy
-        const mid = byErr.filter((s) => best(s)[1].error_m >= 10).concat(byErr);
-        take(mid); // medium
-        take(byErr.slice().reverse()); // hard
-      } else {
-        const sh = valid.slice().sort(() => Math.random() - 0.5);
-        while (out.length < 3) take(sh);
-      }
+    /** Order: an easy task first (a good first impression), then a varied mix, one task at a time. */
+    function makeOrder() {
+      const byErr = valid.slice().sort((a, b) => best(a)[1].error_m - best(b)[1].error_m);
+      const first = byErr.find((s) => s.mode === "A") || byErr[0];
+      const rest = valid.filter((s) => s !== first);
+      // interleave easy and hard so "Play another" feels varied
+      const sorted = rest.sort((a, b) => best(a)[1].error_m - best(b)[1].error_m), out = [first];
+      while (sorted.length) { out.push(sorted.pop()); if (sorted.length) out.push(sorted.shift()); }
       return out;
     }
 
     const photo = $("#gPhoto"), mapImg = $("#gMapImg"), gsvg = $("#gSvg"), map = $("#gMap"), zoom = $("#gZoom");
-    const cursor = $("#gCursor"), loupe = $("#gLoupe"), msg = $("#gMsg"), next = $("#gNext"), end = $("#gEnd");
+    const cursor = $("#gCursor"), loupe = $("#gLoupe"), msg = $("#gMsg"), next = $("#gNext");
     const youEl = $("#gYou"), botEl = $("#gBot"), youBar = $("#gYouBar"), botBar = $("#gBotBar");
-    let set = [], round = 0, totals = { you: 0, bot: 0 }, log = [], locked = false, kx = 0.5, ky = 0.5, started = false;
+    const order = makeOrder();
+    let idx = 0, locked = false, kx = 0.5, ky = 0.5, started = false;
     const pts = (m) => 100 * Math.exp(-m / 30);
+    $("#gTotal").textContent = order.length;
 
-    function newGame(first) {
-      set = pickSet(first); round = 0; totals = { you: 0, bot: 0 }; log = [];
-      youEl.textContent = "0"; botEl.textContent = "0"; youEl._v = botEl._v = 0;
-      youBar.style.transform = botBar.style.transform = "scaleX(0)";
-      end.hidden = true;
-      loadRound();
-    }
     function loadRound() {
-      const s = set[round];
+      const s = order[idx];
       locked = false;
       map.classList.remove("locked");
       zoom.style.transform = "";
       gsvg.innerHTML = "";
+      youEl.textContent = "0"; botEl.textContent = "0";
+      youBar.style.transform = botBar.style.transform = "scaleX(0)";
       photo.src = S.img(s.query_b64);
       mapImg.src = S.img(s.map_b64);
       loupe.style.backgroundImage = `url("${mapImg.src}")`;
       const m = s.meta || {};
       $("#gPhotoCap").textContent = `${areaName(s.area)} · ${s.mode === "A" ? `photo ${m.year_query ?? ""}, map ${m.year_map ?? ""}` : `photo from a secret year, map ${m.year_map ?? ""}`}${m.rot_deg != null ? ` · rotated ${Math.round(m.rot_deg)}°` : ""}`;
-      $("#gRound").textContent = round + 1;
-      qa("#gRounds i").forEach((d, i) => { d.className = i < round ? "done" : i === round ? "on" : ""; });
-      msg.innerHTML = round === 0 ? "Find this photo on the map and click its centre. Tip: it's rotated, and the white ring marks its centre." : "New task. Click where you think the photo's centre is.";
+      $("#gRound").textContent = idx + 1;
+      msg.innerHTML = idx === 0 ? "Find this photo on the map and click its centre. Tip: it's rotated, and the white ring marks its centre." : "New task. Click where you think the photo's centre is.";
       next.hidden = true;
       if (!reduce) { [$(".g-photo"), map].forEach((n) => { n.classList.remove("swap"); void n.offsetWidth; n.classList.add("swap"); }); }
     }
@@ -321,14 +311,12 @@
       locked = true;
       map.classList.add("locked");
       map.classList.remove("hover", "kbd");
-      const s = set[round];
+      const s = order[idx];
       const [minLon, minLat, maxLon, maxLat] = s.bounds;
       const err = hav(s.key[0], s.key[1], maxLat - fy * (maxLat - minLat), minLon + fx * (maxLon - minLon));
       const [bu, ba] = best(s);
       const k = toXY(s, s.key[0], s.key[1]), b = toXY(s, ba.lat, ba.lon), y = [fx, fy];
       const youPts = pts(err), botPts = pts(ba.error_m);
-      totals.you += youPts; totals.bot += botPts;
-      log.push({ s, err, bot: ba.error_m, youPts, botPts });
 
       // zoom to fit the three points
       const xs = [k[0], b[0], y[0]].map((v) => Math.min(1, Math.max(0, v))), ys = [k[1], b[1], y[1]].map((v) => Math.min(1, Math.max(0, v)));
@@ -375,32 +363,19 @@
       // score
       const wait = reduce ? 0 : 900;
       setTimeout(() => {
-        tween(youEl, youEl._v || 0, totals.you, (v) => Math.round(v), 900);
-        tween(botEl, botEl._v || 0, totals.bot, (v) => Math.round(v), 900);
-        youBar.style.transform = `scaleX(${totals.you / 300})`; botBar.style.transform = `scaleX(${totals.bot / 300})`;
+        tween(youEl, 0, youPts, (v) => Math.round(v), 900);
+        tween(botEl, 0, botPts, (v) => Math.round(v), 900);
+        youBar.style.transform = `scaleX(${youPts / 100})`; botBar.style.transform = `scaleX(${botPts / 100})`;
         const beat = err < ba.error_m;
-        msg.innerHTML = `You were <b>${fmtM(err)}</b> off: <b>${Math.round(youPts)}</b> points. Best miner (${esc(S.mname(bu))}): <b>${fmtM(ba.error_m)}</b>, ${Math.round(botPts)} points. ` +
-          (beat ? '<span class="good">You beat the miners on this one!</span>' : Math.abs(youPts - botPts) < 1 ? "A tie." : '<span class="bad">The miners win this round.</span>');
-        qa("#gRounds i")[round].className = "done";
-        next.textContent = round < 2 ? "Next round →" : "See final score →";
+        const em = err < 10 ? err.toFixed(1) : Math.round(err);
+        msg.innerHTML = (beat ? '<span class="good">You beat the miners on this one!</span> ' : Math.abs(youPts - botPts) < 1 ? "A tie. " : '<span class="bad">The miners win this one.</span> ') +
+          `You were <b>${fmtM(err)}</b> off, best miner (${esc(S.mname(bu))}) <b>${fmtM(ba.error_m)}</b>.` +
+          `<span class="g-formula">your score = 100 × exp(−${em} ÷ 30) = <b>${Math.round(youPts)}</b></span>`;
         next.hidden = false;
         if (document.activeElement === map) next.focus({ preventScroll: true });
       }, wait);
     }
-    function finish() {
-      const y = Math.round(totals.you), b = Math.round(totals.bot);
-      $("#gEndTitle").textContent = y > b ? "You beat the miners!" : y === b ? "Dead heat." : "The miners win this time.";
-      $("#gEndYou").textContent = "0"; $("#gEndBot").textContent = "0";
-      $("#gEndList").innerHTML = log.map((r, i) => `<li style="animation-delay:${reduce ? 0 : 0.5 + i * 0.12}s">${esc(areaName(r.s.area))}: you ${fmtM(r.err)} (${Math.round(r.youPts)}) · best miner ${fmtM(r.bot)} (${Math.round(r.botPts)})</li>`).join("");
-      end.hidden = false;
-      tween($("#gEndYou"), 0, totals.you, (v) => Math.round(v), 1200);
-      tween($("#gEndBot"), 0, totals.bot, (v) => Math.round(v), 1200);
-      msg.textContent = `Final: you ${y}, best miner ${b} (out of 300).`;
-      next.hidden = true;
-      $("#gAgain").focus({ preventScroll: true });
-    }
-    next.addEventListener("click", () => { if (round < 2) { round++; loadRound(); map.focus({ preventScroll: true }); } else finish(); });
-    $("#gAgain").addEventListener("click", () => { newGame(false); map.focus({ preventScroll: true }); });
+    next.addEventListener("click", () => { idx = (idx + 1) % order.length; loadRound(); map.focus({ preventScroll: true }); });
 
     // pointer: loupe + click
     const LZ = 2.6;
@@ -420,10 +395,10 @@
       const [fx, fy] = frac(e); kx = fx; ky = fy; moveAids(fx, fy);
     });
     map.addEventListener("pointerleave", () => map.classList.remove("hover"));
-    map.addEventListener("click", (e) => { if (!end.hidden || e.target.closest(".g-end")) return; const [fx, fy] = frac(e); guess(fx, fy); });
+    map.addEventListener("click", (e) => { const [fx, fy] = frac(e); guess(fx, fy); });
     // keyboard
     map.addEventListener("keydown", (e) => {
-      if (locked || !end.hidden) return;
+      if (locked) return;
       const d = e.shiftKey ? 0.06 : 0.015;
       const mv = { ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, -d], ArrowDown: [0, d] }[e.key];
       if (mv) { e.preventDefault(); kx = Math.min(1, Math.max(0, kx + mv[0])); ky = Math.min(1, Math.max(0, ky + mv[1])); map.classList.add("kbd"); moveAids(kx, ky); }
@@ -432,7 +407,7 @@
     map.addEventListener("focus", () => { if (!locked && map.matches(":focus-visible")) { map.classList.add("kbd"); moveAids(kx, ky); } });
     map.addEventListener("blur", () => map.classList.remove("kbd"));
 
-    newGame(true);
+    loadRound();
     // a gentle pulse on the map when the game scrolls into view
     onView(game, () => { if (!started && !reduce) { started = true; map.animate([{ boxShadow: "0 0 0 0 rgba(255,255,255,.5)" }, { boxShadow: "0 0 0 18px rgba(255,255,255,0)" }], { duration: 1200, delay: 500, iterations: 2 }); } });
   })();

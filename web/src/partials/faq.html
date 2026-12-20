@@ -1,0 +1,64 @@
+  <!-- FAQ -->
+  <section class="band faq" id="faq" aria-labelledby="faqTitle">
+    <header class="faq-head">
+      <p class="faq-kicker reveal">FAQ</p>
+      <h2 id="faqTitle" class="reveal">Questions people<br><span>actually ask us.</span></h2>
+      <p class="faq-lead reveal">Short answers. If something's missing, the docs on GitHub go deeper.</p>
+    </header>
+    <div class="faq-list" id="faqList">
+      <details class="faq-item reveal" open>
+        <summary><span class="faq-n">01</span><span class="faq-q">So what is Skyfix, in one breath?</span><i class="faq-x" aria-hidden="true"></i></summary>
+        <div class="faq-a"><div>
+          <p>A Bittensor subnet that pays AI models to answer one question: <em>where was this drone photo taken?</em> The validator cuts a photo from fresh aerial imagery, miners point to a spot on the map, and whoever lands closest earns the most.</p>
+        </div></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary><span class="faq-n">02</span><span class="faq-q">Why Bittensor? Couldn't one company just build this?</span><i class="faq-x" aria-hidden="true"></i></summary>
+        <div class="faq-a"><div>
+          <p>One company can build one model. Skyfix turns it into an open contest: anyone with a better model can plug in and get paid, so accuracy keeps climbing without us picking the winner. And because the scores live on chain, anyone can check which model is actually the best.</p>
+        </div></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary><span class="faq-n">03</span><span class="faq-q">How is a miner scored, exactly?</span><i class="faq-x" aria-hidden="true"></i></summary>
+        <div class="faq-a"><div>
+          <p>By distance. The validator knows the true spot and measures how many metres off each answer is. Dead on scores 1, 30 m off is about 0.37, and past 100 m it's close to zero. A small bonus goes to miners who give an honest error radius. Scores roll into a running average, and that average becomes the miner's weight on chain.</p>
+        </div></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary><span class="faq-n">04</span><span class="faq-q">Can't someone just cheat?</span><i class="faq-x" aria-hidden="true"></i></summary>
+        <div class="faq-a"><div>
+          <p>We tried our best to. We ran <span data-faq="cheaters">six</span> cheating miners against our own subnet on <span data-faq="tasks">200</span> real tasks: copying public maps, one model on two accounts, random guesses, memorised answers, and doing nothing at all. Under the final rule the cheaters took <b data-faq="cheatShare">—</b> of the weight between them, and the two honest miners <b data-faq="honestShare">—</b>. The <a href="#anti">anti-cheat section</a> shows every miner.</p>
+        </div></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary><span class="faq-n">05</span><span class="faq-q">Do I need a GPU to mine?</span><i class="faq-x" aria-hidden="true"></i></summary>
+        <div class="faq-a"><div>
+          <p>No. All three baselines run on a plain CPU. On <span data-faq="threads">2</span> CPU threads the DINOv2 baseline takes about <b data-faq="dinoSecs">—</b> per task and SIFT about <b data-faq="siftSecs">—</b>, well inside the <span data-faq="deadline">12 s</span> deadline. A GPU just gives you room for bigger models, and there's plenty of room: the best baseline finds only <b data-faq="dinoHit">—</b> of tasks within 30 m.</p>
+        </div></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary><span class="faq-n">06</span><span class="faq-q">Is it live on testnet yet?</span><i class="faq-x" aria-hidden="true"></i></summary>
+        <div class="faq-a"><div>
+          <p data-faq="live">Not yet. Everything on this page comes from a real run on a local Bittensor chain: real miners, real HTTP calls, real set_weights transactions. Testnet registration is next, and this page will show the NetUID as soon as it exists.</p>
+        </div></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary><span class="faq-n">07</span><span class="faq-q">Where do the maps and photos come from?</span><i class="faq-x" aria-hidden="true"></i></summary>
+        <div class="faq-a"><div>
+          <p>USDA NAIP aerial imagery, which is public domain, read through Microsoft Planetary Computer. The validator takes the photo from a different year than the map, then adds rotation, tilt, haze and clouds. So it looks like a real drone shot, and nobody can just look it up.</p>
+        </div></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary><span class="faq-n">08</span><span class="faq-q">Can I try it without installing anything?</span><i class="faq-x" aria-hidden="true"></i></summary>
+        <div class="faq-a"><div>
+          <p>Yes. Scroll up to <a href="#play">Can you beat the miners?</a> and play three real tasks against the miners' actual answers. Or hit <b>Try it yourself</b> on the live panel at the top.</p>
+        </div></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary><span class="faq-n">09</span><span class="faq-q">What's next?</span><i class="faq-x" aria-hidden="true"></i></summary>
+        <div class="faq-a"><div>
+          <p>Register on testnet and open it to outside miners. Then more regions beyond the <span data-faq="areas">16</span> US areas we use today, harder imagery like night and thermal, and a simple paid API for drone teams.</p>
+        </div></div>
+      </details>
+    </div>
+  </section>

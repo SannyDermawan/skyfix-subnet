@@ -166,11 +166,6 @@ table.lb { width: 100%; border-collapse: collapse; font-size: 14px; }
 .plain { margin: 0 0 12px; padding-left: 18px; color: #cfcfcf; }
 .plain li { margin: 6px 0; }
 pre { margin: 0 0 10px; padding: 14px; border-radius: 12px; background: rgba(0,0,0,.5); border: 1px solid var(--border); overflow-x: auto; color: #d8d8d8; }
-.foot { max-width: 1180px; margin: 80px auto 0; padding: 26px 24px 40px; border-top: 1px solid var(--border); }
-.foot-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.foot nav { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
-.foot nav a { text-decoration: none; color: #cfcfcf; }
-.foot nav a:hover { color: #fff; }
 .label-contoh { font-size: 11px; color: var(--m2); border: 1px solid rgba(232,180,90,.4); border-radius: 6px; padding: 1px 6px; margin-left: 6px; }
 
 /* entrance */

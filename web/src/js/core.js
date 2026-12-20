@@ -67,7 +67,7 @@
     if (d) d.href = cfg.github + "/tree/main/docs";
     $$(".docLink").forEach((a) => { a.href = cfg.github + "/blob/main/" + a.dataset.doc; a.target = "_blank"; a.rel = "noopener"; });
   }
-  if (cfg.video) $("#videoLink").href = cfg.video;
+  if (cfg.video) { const v = $("#videoLink"); v.href = cfg.video; v.hidden = false; v.target = "_blank"; v.rel = "noopener"; }
   const tb = $("#testnetBtn");
   if (tb) {
     if (cfg.explorer_url) tb.href = cfg.explorer_url;

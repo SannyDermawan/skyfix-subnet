@@ -48,13 +48,12 @@
     <header class="sx-head">
       <p class="sx-kicker reveal">Your turn</p>
       <h2 id="playTitle" class="reveal">Can you beat the miners?</h2>
-      <p class="sx-lead reveal">Three real tasks. Find the drone photo on the map and click its centre.</p>
+      <p class="sx-lead reveal">A real task from our run. Find the drone photo on the map, click its centre, and see how you score against the miners.</p>
     </header>
 
     <div class="game glass reveal" id="game">
       <div class="g-side">
-        <div class="g-rounds" id="gRounds" aria-hidden="true"><i></i><i></i><i></i></div>
-        <p class="g-label">Round <b id="gRound">1</b> of 3</p>
+        <p class="g-label">Task <b id="gRound">1</b> of <span id="gTotal">12</span> · real localnet task</p>
         <figure class="g-photo">
           <div class="g-photo-frame"><img id="gPhoto" alt="Drone photo to find on the map"></div>
           <figcaption id="gPhotoCap">Drone photo</figcaption>
@@ -64,7 +63,7 @@
           <div class="g-row bot"><span>Best miner</span><div class="g-bar"><i id="gBotBar"></i></div><b id="gBot">0</b></div>
         </div>
         <p class="g-msg" id="gMsg" aria-live="polite">Click on the map where you think the photo was taken.</p>
-        <button type="button" class="sx-btn" id="gNext" hidden>Next round →</button>
+        <button type="button" class="sx-btn" id="gNext" hidden>Play another →</button>
       </div>
       <div class="g-mapcol">
         <div class="g-map" id="gMap" tabindex="0" role="application" aria-label="Map. Move with arrow keys, press Enter to place your guess.">
@@ -74,15 +73,8 @@
           </div>
           <div class="g-cursor" id="gCursor" aria-hidden="true"></div>
           <div class="g-loupe" id="gLoupe" aria-hidden="true"></div>
-          <div class="g-end" id="gEnd" hidden>
-            <p class="sx-kicker">Final score</p>
-            <h3 id="gEndTitle"></h3>
-            <div class="g-end-nums"><div><span>You</span><b id="gEndYou">0</b></div><div class="vs">vs</div><div><span>Best miner</span><b id="gEndBot">0</b></div></div>
-            <ol class="g-end-list" id="gEndList"></ol>
-            <button type="button" class="sx-btn primary" id="gAgain">Play again</button>
-          </div>
         </div>
-        <p class="g-note small" id="gNote">Score per round = 100 × exp(−metres off ÷ 30). Best miner = the closest of the miners on that exact task in our localnet run.</p>
+        <p class="g-note small" id="gNote">Score = 100 × exp(−metres off ÷ 30), the same curve validators use. Best miner = the closest of the miners on that exact task in our localnet run.</p>
       </div>
     </div>
   </section>

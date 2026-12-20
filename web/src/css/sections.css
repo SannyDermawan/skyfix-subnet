@@ -281,3 +281,7 @@
   .g-svg .drop, .g-svg .pop, .g-svg .trace, .g-svg .lbl { animation: none; }
   .g-svg .ring { display: none; }
 }
+/* one-round game: the score formula appears after a guess */
+.sx .g-formula { display: block; width: max-content; max-width: 100%; margin-top: 10px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: rgba(255,255,255,.04); font: 500 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: #cfcfcf; animation: rise .5s var(--ease) both .15s; }
+.sx .g-formula b { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .sx .g-formula { animation: none; } }
