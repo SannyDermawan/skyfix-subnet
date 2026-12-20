@@ -11,7 +11,7 @@
   const pct = (x) => (x == null ? "—" : Math.round(x * 100) + "%");
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.documentElement.dataset.cards = (new URLSearchParams(location.search).get("cards")) || "s2";
+  document.documentElement.dataset.cards = (new URLSearchParams(location.search).get("cards")) || "a";
   if (location.hash === "#hero-b") document.body.dataset.hero = "b";
 
   function hav(lat1, lon1, lat2, lon2) {
@@ -202,6 +202,16 @@
   }
   sideCard($("#sideLeft"), uids[1]);
   sideCard($("#sideRight"), uids[0]);
+  // hero scene: a real aerial map behind the glass, and a bloom in each miner's own colour behind its card
+  {
+    const sc = $(".hero-scene"), stage = $(".stage");
+    const pick = samples[bestSampleIndex] || samples[0];
+    if (sc && pick) sc.style.setProperty("--scene", `url(${img(pick.map_b64)})`);
+    if (stage) {
+      if (uids[1]) stage.style.setProperty("--cl", miners[uids[1]].hex);
+      if (uids[0]) stage.style.setProperty("--cr", miners[uids[0]].hex);
+    }
+  }
 
   // ---------- global motion ----------
   const prog = $("#progress");

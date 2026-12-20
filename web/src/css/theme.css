@@ -58,42 +58,7 @@ h1, .sx-head h2, .faq-head h2, .why-big, .st-h2, .st-title { background: none !i
 .side-card .big { color: #fff; font-weight: 500; }
 .answers li b { color: #fff; font-weight: 600; }
 
-/* ---- option A: committed colour surfaces for anything that belongs to a miner ---- */
-html[data-cards="a"] .side-card { background: color-mix(in srgb, var(--c, #fff) 17%, #000) !important; border-color: color-mix(in srgb, var(--c, #fff) 55%, #000) !important; }
-html[data-cards="a"] .answers li { background: color-mix(in srgb, var(--c, #fff) 15%, #000) !important; border: 1px solid color-mix(in srgb, var(--c, #fff) 45%, #000) !important; }
-html[data-cards="a"] .side-card .sub2, html[data-cards="a"] .side-card .delta, html[data-cards="a"] .answers li small { color: color-mix(in srgb, var(--c, #fff) 30%, #fff) !important; }
-
-/* ---- option B: aerial texture with a sharp accent edge ---- */
-html[data-cards="b"] .side-card { background: linear-gradient(#000c, #000 62%), var(--img, none) center / cover !important; border: 0 !important; border-left: 3px solid var(--c, #fff) !important; }
-html[data-cards="b"] .answers li { border: 0 !important; border-left: 3px solid var(--c, #fff) !important; border-radius: 4px 10px 10px 4px !important; background: #0a0a0a !important; }
-
-/* ---- option C: hairline that lights up in the card's colour under the cursor ---- */
-html[data-cards="c"] :is(.glass, .side-card, .faq-item, .live)::before,
-html[data-cards="ac"] :is(.glass, .side-card, .faq-item, .live)::before,
-html[data-cards="bc"] :is(.glass, .side-card, .faq-item, .live)::before {
-  content: "" !important; display: block !important; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
-  background: radial-gradient(220px circle at var(--mx, -400px) var(--my, -400px), var(--c, #00e0b8), transparent 70%) !important;
-  -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000); mask-composite: exclude;
-  opacity: 0; transition: opacity .25s; }
-html[data-cards="c"] :is(.glass, .side-card, .faq-item, .live):hover::before,
-html[data-cards="ac"] :is(.glass, .side-card, .faq-item, .live):hover::before,
-html[data-cards="bc"] :is(.glass, .side-card, .faq-item, .live):hover::before { opacity: 1; }
 .faq-item { position: relative; }
-
-/* ---- final pick: A + C ---- */
-html[data-cards="ac"] .side-card { background: color-mix(in srgb, var(--c, #fff) 17%, #000) !important; border-color: color-mix(in srgb, var(--c, #fff) 55%, #000) !important; }
-html[data-cards="ac"] .answers li { background: color-mix(in srgb, var(--c, #fff) 15%, #000) !important; border: 1px solid color-mix(in srgb, var(--c, #fff) 45%, #000) !important; }
-html[data-cards="ac"] .side-card .sub2, html[data-cards="ac"] .side-card .delta, html[data-cards="ac"] .answers li small { color: color-mix(in srgb, var(--c, #fff) 30%, #fff) !important; }
-@media (prefers-reduced-motion: reduce) { html[data-cards] :is(.glass, .side-card, .faq-item, .live)::before { transition: none; } }
-
-/* ---- final pick: B's sharp accent edge + C's lit hairline, on pure black ---- */
-html[data-cards="bc"] .side-card { background: #000 !important; border: 1px solid var(--hair) !important; border-left: 3px solid var(--c, #fff) !important; }
-html[data-cards="bc"] .side-card .big { color: var(--c, #fff); }
-html[data-cards="bc"] .answers li { background: #000 !important; border: 1px solid var(--hair) !important; border-left: 3px solid var(--c, #fff) !important; }
-html[data-cards="bc"] .answers li:first-child { border-color: color-mix(in srgb, var(--c, #fff) 60%, #000) !important; border-left-color: var(--c, #fff) !important; }
-html[data-cards="bc"] .faq-item[open]:not(.closing) { border-left: 3px solid var(--m1) !important; }
-
 /* =====================================================================
    Elevation system (round 4). Page and cards are designed as one set:
    page #050507 → card #0f1116 → raised #171a21, all solid and slightly cool (no cream, no grey wash).
@@ -144,3 +109,127 @@ html[data-cards="s4"] .answers li { background: color-mix(in srgb, var(--c, #fff
 html[data-cards="s4"] .live .live-head { margin: -14px -16px 10px; padding: 14px 16px 12px; background: var(--surf-2); border-bottom: 1px solid var(--edge); border-radius: var(--radius) var(--radius) 0 0; }
 html[data-cards="s4"] .side-card .big { color: var(--c, #fff); }
 html[data-cards^="s"] .sx-btn.primary { background: #fff !important; color: #000 !important; border-color: #fff !important; }
+
+/* =====================================================================
+   Round 5 · real glass needs something coloured behind it.
+   Shared scene for every style: the hero cards sit on a darkened aerial map with a soft bloom in each
+   miner's own colour behind its card; every section below has its own coloured light. No card ever uses a
+   neutral grey fill: it takes its colour from the scene behind it (A, B) or from its own hue (C).
+     A · Liquid Glass (default)  ·  B · Frosted glassmorphism  ·  C · Aurora mesh       ?cards=a|b|c
+   Live backdrop-filter is used only on the hero panel and the two hero miner cards. Below the fold the
+   "glass" is a translucent tint over light that is already soft, so scrolling stays cheap.
+   ===================================================================== */
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) {
+  --page: #04060d; --t1: #f6f7fb; --t2: #c3c8d6; --t3: #9aa1b3;
+  --cl: #ffc21a; --cr: #00e0b8; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) body { background: var(--page); }
+
+/* hero scene */
+.hero-scene { display: none; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .stage { isolation: isolate; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .hero-scene {
+  display: block; position: absolute; z-index: -1; inset: -70px -140px -90px; pointer-events: none; contain: strict; }
+.hs-tex { position: absolute; inset: 0; background: var(--scene, none) center / 560px auto repeat;
+  filter: saturate(1.25) brightness(.62) contrast(1.05); opacity: .55;
+  -webkit-mask-image: radial-gradient(62% 70% at 50% 55%, #000 40%, transparent 100%), linear-gradient(transparent, #000 24%, #000 76%, transparent); -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(62% 70% at 50% 55%, #000 40%, transparent 100%), linear-gradient(transparent, #000 24%, #000 76%, transparent); mask-composite: intersect; }
+.hs-b { position: absolute; border-radius: 50%; }
+.hs-l { left: 2%; top: 14%; width: 520px; height: 420px; background: radial-gradient(closest-side, color-mix(in srgb, var(--cl) 50%, transparent), transparent); }
+.hs-r { right: 2%; top: 10%; width: 520px; height: 440px; background: radial-gradient(closest-side, color-mix(in srgb, var(--cr) 46%, transparent), transparent); }
+.hs-c { left: 50%; top: -6%; width: 900px; height: 520px; margin-left: -450px; background: radial-gradient(closest-side, rgba(61,139,255,.42), rgba(255,110,20,.16) 60%, transparent); }
+
+/* one fixed light field behind the whole page: rasterised once, never repainted while scrolling.
+   Below the fold every card is a translucent tint over this already-soft light, so it reads as glass. */
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(42vw 46vh at 28% 30%, rgba(0,224,184,.24), transparent 72%),
+              radial-gradient(46vw 52vh at 74% 58%, rgba(61,139,255,.30), transparent 72%),
+              radial-gradient(56vw 36vh at 42% 100%, rgba(255,110,20,.24), transparent 72%); }
+/* style tokens. h- = hero glass (live blur), f- = flat glass below the fold, k- = small controls */
+html[data-cards="a"] {
+  --h-bg: linear-gradient(150deg, rgba(255,255,255,.16), rgba(255,255,255,.05) 34%, rgba(255,255,255,.025) 70%, rgba(255,255,255,.06));
+  --h-bf: blur(16px) saturate(180%) brightness(1.04);
+  --h-bd: rgba(255,255,255,.14);
+  --h-sh: inset 0 0 0 1px rgba(255,255,255,.03), inset 0 18px 40px -22px rgba(255,255,255,.22), 0 30px 70px -30px rgba(0,0,0,.85);
+  --rim: linear-gradient(140deg, rgba(255,255,255,.85), rgba(255,255,255,.18) 22%, rgba(255,255,255,0) 45%, rgba(255,255,255,0) 70%, rgba(255,255,255,.28));
+  --f-bg: rgba(255,255,255,.065);
+  --f-bd: rgba(255,255,255,.11);
+  --f-sh: inset 1px 1px 0 rgba(255,255,255,.2), inset -1px -1px 0 rgba(255,255,255,.04);
+  --k-bg: rgba(255,255,255,.07); --k-bd: rgba(255,255,255,.14); }
+html[data-cards="b"] {
+  --h-bg: rgba(255,255,255,.12);
+  --h-bf: blur(30px) saturate(130%);
+  --h-bd: rgba(255,255,255,.28);
+  --h-sh: 0 8px 32px rgba(0,0,0,.35);
+  --rim: none;
+  --f-bg: rgba(255,255,255,.075);
+  --f-bd: rgba(255,255,255,.2);
+  --f-sh: none;
+  --k-bg: rgba(255,255,255,.1); --k-bd: rgba(255,255,255,.24); }
+html[data-cards="c"] {
+  --mesh: radial-gradient(55% 60% at 22% 22%, rgba(255,110,20,.62), transparent 70%),
+          radial-gradient(50% 60% at 82% 28%, rgba(0,224,184,.5), transparent 70%),
+          radial-gradient(60% 60% at 55% 86%, rgba(61,139,255,.62), transparent 72%), #0a0d1d;
+  --h-bg: #0a0d1d; --h-bf: none; --h-bd: rgba(255,255,255,.16);
+  --h-sh: inset 0 1px 0 rgba(255,255,255,.18), 0 30px 70px -30px rgba(0,0,0,.85);
+  --rim: none;
+  --f-bg: color-mix(in srgb, var(--c, #3d8bff) 16%, #0a0d1d);
+  --f-bd: rgba(255,255,255,.13);
+  --f-sh: inset 0 1px 0 rgba(255,255,255,.12);
+  --k-bg: rgba(255,255,255,.08); --k-bd: rgba(255,255,255,.16); }
+
+/* flat cards (below the fold, no backdrop-filter) */
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) :is(.glass, .st-stage, .st-card, .faq-item, .sx-more, .st-more, .g-score, .road, .why, .use, .race-card, .game, .money, .loop-wrap, .bz, .tiers li) {
+  background: var(--f-bg) !important; border: 1px solid var(--f-bd) !important; box-shadow: var(--f-sh) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .faq-item[open]:not(.closing) { background: var(--f-bg) !important; border-color: rgba(255,255,255,.22) !important; box-shadow: var(--f-sh) !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) :is(.glass, .faq-item, .why, .use, .bz):hover { border-color: rgba(255,255,255,.24) !important; }
+
+/* hero: the live panel and the two miner cards are real glass */
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .stage :is(.live, .side-card) {
+  position: relative; background: var(--h-bg) !important; border: 1px solid var(--h-bd) !important; box-shadow: var(--h-sh) !important;
+  -webkit-backdrop-filter: var(--h-bf) !important; backdrop-filter: var(--h-bf) !important; }
+
+/* A: bright specular rim on the top-left edge (a gradient drawn only in the 1px border ring) */
+html[data-cards="a"] .stage :is(.live, .side-card)::before {
+  content: "" !important; display: block !important; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2;
+  background: var(--rim) !important;
+  -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000); mask-composite: exclude; }
+html[data-cards="a"] .stage .side-card { background: var(--h-bg), rgba(5,8,20,.34) !important; }
+html[data-cards="b"] .stage .side-card { background: rgba(255,255,255,.12), rgba(5,8,20,.3) !important; }
+
+/* C: the hero cards carry a slowly drifting aurora; the drift is a transform, so it costs no repaint */
+html[data-cards="c"] .stage :is(.live, .side-card) { overflow: hidden; isolation: isolate; }
+html[data-cards="c"] .stage :is(.live, .side-card)::before {
+  content: "" !important; display: block !important; position: absolute; inset: -30%; z-index: -1; pointer-events: none;
+  -webkit-mask: none !important; mask: none !important; padding: 0 !important; border-radius: 0 !important;
+  background: var(--mesh) !important; animation: aurora 22s ease-in-out infinite alternate; will-change: transform; }
+html[data-cards="c"] .stage .side-card::before {
+  background: radial-gradient(55% 55% at 28% 26%, color-mix(in srgb, var(--c) 62%, transparent), transparent 72%),
+              radial-gradient(55% 60% at 76% 80%, rgba(61,139,255,.55), transparent 72%), #0a0d1d !important; }
+@keyframes aurora { from { transform: translate3d(-6%, -4%, 0) rotate(0deg); } to { transform: translate3d(6%, 5%, 0) rotate(8deg); } }
+.is-off .stage :is(.live, .side-card)::before, .hero.is-off .stage *::before { animation-play-state: paused; }
+
+/* small controls and rows: same family, one step quieter */
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) :is(.answers > li, .bz-who > li, .chip, .stepper button, .st-chip, .sx-btn, .seg, .rico, .use-ico, .board-stats span, .badge, .ft-status, .ft-gh, .ft-top, .nb-gh, .nb-burger, .st-phases li) {
+  background: var(--k-bg) !important; border: 1px solid var(--k-bd) !important; box-shadow: none !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .bz-node:not(.key):not(.hot),
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .mf-node:not(.key),
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .loop-node:not(.key) { background: var(--k-bg) !important; border: 1px solid var(--k-bd) !important; box-shadow: none !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .answers > li { box-shadow: inset 2px 0 0 var(--c, #fff) !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) :is(.chip, .stepper button, .st-chip, .sx-btn, .ft-gh, .ft-top, .nb-gh):hover { background: rgba(255,255,255,.16) !important; border-color: rgba(255,255,255,.32) !important; color: #fff !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .chip[aria-pressed="true"],
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .sx-btn.primary { background: #fff !important; color: #000 !important; border-color: #fff !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .nb[data-scrolled="true"] .nb-bar,
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .nb[data-open="true"] .nb-bar {
+  background-color: rgba(9,13,28,.9) !important; border-color: rgba(255,255,255,.14) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.12) !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) :is(.query img, .map-wrap, .g-map, .g-photo-frame, .st-photo-frame, .st-mini) { border-color: rgba(255,255,255,.16) !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .side-card .big { color: var(--c, #fff); }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) :is(.side-card .sub2, .side-card .delta, .answers li small) { color: var(--t2) !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) :is(.live-meta, figcaption, .eyebrow, .sx-kicker, .faq-kicker, .bz-k, .why-src, .ft-credit, .ft-note, .ft-col h3, .bz-plan, .bz-road span, .st-card p, .use p, .faq-n, .g-note, .race-foot) { color: var(--t3) !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .bz-node:not(.key) span { color: var(--t3) !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .bz-node.key span { color: #333 !important; }
+@media (prefers-reduced-motion: reduce) { html[data-cards="c"] .stage :is(.live, .side-card)::before { animation: none; } }
+@media (max-width: 760px) { html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .hero-scene { inset: -40px -20px -60px; } }
