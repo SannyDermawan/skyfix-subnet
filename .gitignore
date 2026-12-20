@@ -1,0 +1,21 @@
+# secrets — never commit
+.env
+.env*
+!.env.example
+wallets/
+.bittensor/
+**/coldkey*
+**/hotkeys/
+*.mnemonic
+validator_secret*
+# local caches / build
+data/cache/
+data/state*.json
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+web/node_modules/
+web/dist/
+logs/

@@ -1,0 +1,4 @@
+# Baseline 2 (DINOv2-small). CPU wheels are fine.
+torch>=2.4
+transformers>=4.45
+safetensors
