@@ -26,13 +26,13 @@ Lu yang merekam suara. Narasi dalam bahasa Inggris karena juri internasional; ca
 
 ## 2:10–2:40 · Simulasi penyerang (30 dtk)
 
-**Layar:** seksi Anti-gaming di dashboard (grafik bobot + tabel).
+**Layar:** seksi Anti-cheat di dashboard: geser tombol "Our first rule" ke "Final rule (v1.1)".
 
 > We attacked our own subnet with five kinds of cheaters on 200 fresh tasks. Lazy and random miners get zero weight. A memoriser that wins 49 percent against a fixed task pool gets 0 percent here. Two Sybil twins drop from 17 percent to 5 percent combined. And a cheater who downloads the public source imagery dropped from 68 percent to 18 percent, after our first rule failed and we fixed it.
 
 ## 2:40–3:00 · Bisnis (20 dtk)
 
-**Layar:** seksi Business di dashboard: tiga angka "why now", kartu pelanggan, lalu diagram money loop dan roadmap.
+**Layar:** seksi Business di dashboard: siapa yang bayar, alur uang tiga langkah, lalu roadmap.
 
 > GPS signal-loss events on airline flights rose 220 percent from 2021 to 2024. Skyfix sells civil drone teams a position they can trust: farm spraying and mapping in Indonesia first, then inspection, delivery and disaster mapping. Customers pay a gateway per photo; half of that revenue buys Skyfix alpha, so miners are paid by real demand, not only emissions. Next: testnet in January, Indonesian pilots, then mainnet. Skyfix: know where you are when GPS lies.
 

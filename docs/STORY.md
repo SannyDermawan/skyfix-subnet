@@ -50,7 +50,7 @@ Bahan pitch: keputusan, kegagalan, dan angka asli. Terbaru di bawah.
 
 - Mode B NAIP-only hanya menyembunyikan **tahun** sumber. Penyerang yang mengunduh semua tahun NAIP (±8) dan mencoba satu per satu bisa lolos lagi. Pertahanan sesungguhnya adalah foto drone nyata yang privat (rencana produksi). Ini ditulis jujur di README dan MECHANISM.
 - Demo satu operator: validator dan miner jalan di satu mesin (`--local-endpoints`).
-- QA visual dashboard memakai render WeasyPrint, bukan browser (Chromium tidak bisa diunduh di sandbox).
+- QA visual awal memakai render WeasyPrint; sejak 20 Des dashboard dicek di Chromium asli lewat Playwright (1440, 1366, 390 px), termasuk tes scroll.
 
 ## Tes juri (diisi pemilik)
 

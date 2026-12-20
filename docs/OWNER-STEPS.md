@@ -14,6 +14,7 @@ Halaman hackathon menulis semua checkpoint "must be submitted via Typeform". Kal
 - **Track:** Track 1 — Build a Subnet
 - **What works now:** Subnet Skyfix jalan di localnet Bittensor 11: validator membuat soal foto udara NAIP, 3 miner (DINOv2-small + SIFT, SIFT, ORB) menjawab lewat HTTP bertanda tangan btauth/1, skor dalam meter, bobot dikirim dengan set_weights. Simulasi 5 jenis penyerang (≥200 tugas) sudah dijalankan. Testnet NetUID menyusul setelah test TAO.
 - **Repository:** https://github.com/SannyDermawan/skyfix-subnet
+- **Dashboard:** https://skyfix-six.vercel.app
 
 ## 1. WSL2 + Ubuntu di laptop Windows
 
@@ -111,12 +112,14 @@ btcli query metagraph --netuid $N --network test --json | python3 -c "import jso
 
 Push hasil run harian ke GitHub hanya kalau lu set `SKYFIX_AUTOPUSH=1` dan token lu sendiri. Kalau tidak, unggah `data/runs/YYYY-MM-DD.json` manual. Target PRD: bobot tercatat minimal 5 hari berbeda sebelum 18 Jan, dan tetap jalan sampai 23 Jan.
 
-## 9. Deploy dashboard ke Vercel
+## 9. Dashboard di Vercel (sudah, 20 Des)
 
-1. Isi `web/config.json`: `"netuid": <N>` dan `"video": "<link video>"` (link GitHub sudah terisi). Commit + push.
-2. Di vercel.com (akun gratis lu): **Add New → Project → Import** repo `SannyDermawan/skyfix-subnet`, set **Root Directory = `web`**. Build command dan output sudah diatur di `web/vercel.json` (`node build.mjs` → `dist`). Deploy.
-3. Buka hasilnya di browser laptop dan cek: kartu live terlihat tanpa scroll, animasi cahaya jalan, "Try it yourself" bisa diklik.
-4. Tes juri: minta satu teman lihat 10 detik lalu jelaskan Skyfix; lalu 30 detik untuk alur validator → miner → skor → chain. Tulis hasilnya ke `docs/STORY.md` bagian "Tes juri".
+Project Vercel `skyfix` sudah tersambung ke repo ini (Root Directory `web`), dan setiap push ke `main` otomatis deploy. Dashboard live: https://skyfix-six.vercel.app
+
+Yang tersisa buat lu nanti:
+
+1. Setelah testnet jalan, isi `web/config.json`: `"netuid": <N>` dan `"video": "<link video>"`. Commit + push, lalu Vercel deploy sendiri.
+2. Tes juri: minta satu teman lihat 10 detik lalu jelaskan Skyfix; lalu 30 detik untuk alur validator → miner → skor → chain. Tulis hasilnya ke `docs/STORY.md` bagian "Tes juri".
 
 ## 10. Rekam video (≤ 3 menit)
 
