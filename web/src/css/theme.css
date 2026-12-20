@@ -35,3 +35,33 @@ h1, .sx-head h2, .faq-head h2, .why-big, .st-h2, .st-title { background: none !i
 
 /* horizon: a crisp orange rim instead of a beige haze */
 .earth { box-shadow: 0 -24px 90px -40px rgba(var(--warm), .45) !important; }
+
+/* ---------- maximum contrast (round 2) ----------
+   Cards are pure black like the page, outlined with a solid white 1px line (miner cards and miner rows
+   use the miner's own colour). No gradients, glows, inset or soft shadows, no translucency. */
+:root { --card: #000; --card-2: #000; --line: #ffffff; --line-hi: #00e0b8; --muted: #c2c2c2; --dim: #b3b3b3; --border: #5c5c5c; --border-strong: #ffffff; }
+.glass, .live, .side-card, .st-stage, .st-card, .faq-item, .faq-item[open]:not(.closing), .sx-more, .st-more,
+.g-score, .tiers li, .loop-node:not(.key), .road, .why, .use, .race-card, .game, .money, .loop-wrap, .bz {
+  background: #000 !important; border: 1px solid #fff !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.glass:hover, .faq-item:hover, .use:hover, .why:hover { border-color: var(--m1) !important; }
+.live { box-shadow: none !important; }
+/* the two tilted miner cards and the miner rows: outlined in the miner's colour */
+.side-card { background: #000 !important; border: 1.5px solid var(--c, #fff) !important; box-shadow: none !important; }
+.side-card h3 { color: #fff; }
+.side-card .sub2, .side-card .delta { color: #c2c2c2 !important; }
+.side-card .big { color: #fff; font-weight: 500; }
+.answers li { background: #000 !important; border: 1px solid var(--c, #fff) !important; }
+.answers li small { color: #c2c2c2 !important; }
+.answers li b { color: #fff; font-weight: 600; }
+/* chips, inner boxes and controls: black with a crisp line */
+.chip, .stepper button, .st-chip, .sx-btn:not(.primary), .seg, .rico, .use-ico, .mf-node:not(.key), .board-stats span,
+.badge, .ft-status, .ft-gh, .ft-top, .st-phases li, .nb-gh, .nb-burger, .bz-who li, .bz-node:not(.key):not(.hot), .tiers li {
+  background: #000 !important; border: 1px solid #fff !important; box-shadow: none !important; }
+.chip:hover, .stepper button:hover, .st-chip:hover, .sx-btn:not(.primary):hover, .ft-gh:hover, .ft-top:hover, .nb-gh:hover { background: #fff !important; color: #000 !important; border-color: #fff !important; }
+.bz-node.hot { background: #000 !important; box-shadow: none !important; }
+/* images inside cards keep a clean edge */
+.query img, .map-wrap, .g-map, .g-photo-frame, .st-photo-frame, .st-mini, .st-map > img:first-child { border-color: #fff !important; box-shadow: none !important; }
+/* readable secondary text everywhere */
+.live-meta, figcaption, .eyebrow, .sx-kicker, .faq-kicker, .bz-k, .why-src, .ft-credit, .ft-note, .ft-col h3, .bz-plan, .bz-node span, .bz-road span, .st-card p, .use p, .faq-n, .g-note, .race-foot { color: #b3b3b3 !important; }
+.nb[data-scrolled="true"] .nb-bar, .nb[data-open="true"] .nb-bar { background-color: #000 !important; border-color: #fff !important; box-shadow: none !important; }
+.bz-node.key span, .loop-node.key span { color: #333 !important; }

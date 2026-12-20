@@ -109,6 +109,7 @@
       const a = s.answers[u];
       const li = document.createElement("li");
       li.style.setProperty("--d", 0.35 + i * 0.12 + "s");
+      li.style.setProperty("--c", miners[u].hex);
       li.innerHTML = `<span class="sw" style="background:${miners[u].color}"></span><span>${esc(mname(u))}<small>${a.ok === false ? esc(a.err || "no answer") : "radius " + fmtM(a.radius_m)}</small></span><b>${fmtM(a.error_m)}</b>`;
       list.appendChild(li);
       if (a.lat == null || a.ok === false) return;
@@ -190,6 +191,7 @@
   function sideCard(node, u) {
     if (!node || !u) return;
     const m = miners[u], st = (live.summary || {})[u] || {};
+    node.style.setProperty("--c", m.hex);
     node.innerHTML = `<h3><span class="sw" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${m.color};margin-right:7px"></span>${esc(mname(u))}</h3>
       <div class="sub2">UID ${u} · ${esc(m.model || "")}</div>
       <div class="big">${pct(st.within_30m)}</div>
