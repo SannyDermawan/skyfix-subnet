@@ -48,7 +48,7 @@ a { color: inherit; }
 
 /* ---------- hero + sky ---------- */
 .hero { position: relative; padding: 76px 24px 0; overflow: hidden; }
-.sky { position: absolute; inset: 0; pointer-events: none; }
+.sky { position: absolute; inset: 0; pointer-events: none; -webkit-mask-image: linear-gradient(#000 78%, transparent 100%); mask-image: linear-gradient(#000 78%, transparent 100%); }
 .earth { position: absolute; left: 50%; top: 300px; width: 2300px; height: 2300px; margin-left: -1150px; border-radius: 50%;
   background: radial-gradient(closest-side, #050505 96.6%, rgba(var(--warm), .42) 98.6%, rgba(var(--warm), .05) 99.6%, transparent 100%);
   box-shadow: 0 -30px 120px -40px rgba(var(--warm), .35); overflow: hidden; }
@@ -121,7 +121,8 @@ body[data-hero="b"] .side-card.right { transform: none; margin-top: 0; }
 body[data-hero="b"] .beam { left: 33%; }
 
 /* ---------- sections ---------- */
-.band { max-width: 1180px; margin: 0 auto; padding: 72px 24px 8px; }
+.band { max-width: 1180px; margin: 0 auto; padding: 72px 24px 8px; scroll-margin-top: 16px; }
+#live { scroll-margin-top: 72px; }
 .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
 .sec-head h2 { margin: 0; white-space: nowrap; font-weight: 300; font-size: 34px; letter-spacing: -0.02em; background: linear-gradient(180deg, #fff, #a5a5a5); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .sec-head p { margin: 0; }
@@ -137,7 +138,8 @@ table.lb { width: 100%; border-collapse: collapse; font-size: 14px; }
 .lb tbody tr:hover { background: rgba(255,255,255,.03); }
 .lb tbody tr:last-child td { border-bottom: 0; }
 .lb .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 0; }
-.lb.sim td:nth-child(3) { white-space: normal; color: #bdbdbd; min-width: 220px; }
+.lb.sim td:nth-child(2), .lb.sim td:nth-child(3) { white-space: normal; color: #bdbdbd; min-width: 170px; }
+.lb.sim th, .lb.sim td { padding: 11px 12px; }
 .tag { display: inline-block; font-size: 11.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-strong); color: #cfcfcf; }
 .tag.honest { border-color: rgba(94,200,184,.5); color: #9fe0d5; }
 .tag.attacker { border-color: rgba(229,125,107,.5); color: #f0b2a6; }

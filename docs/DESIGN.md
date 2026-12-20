@@ -76,3 +76,7 @@ Tidak ada browser headless yang bisa dipasang di sandbox ini (unduhan Chromium P
 
 Perbaikan dari loop QA: grid panel live diberi lebar tetap 780 px (sebelumnya kolom tengah bisa menyempit), badge dan item navbar `nowrap`, peta tidak lagi bergantung pada `aspect-ratio`, tata letak ponsel pakai flex, label grafik diberi warna langsung, dan panel live dibuka pada tugas contoh terjelas (error terkecil) dari run itu; tugas lain tetap bisa dipilih dengan ‹ ›.
 Kontras: teks utama #ededed dan teks redup #9a9a9a di atas hitam (rasio kontras ±17:1 dan ±7:1, di atas batas WCAG AA 4,5:1).
+
+### Render Chromium sungguhan (20 Des, sore)
+
+Setelah jaringan mengizinkan `cdn.playwright.dev`, Chromium headless (Playwright 1.63) bisa dipasang. Render asli di 1440×900 dan 1366×768 (`docs/qa/final-*.png`) menampilkan blur kaca, judul bergradasi, kartu samping miring, dan animasi; tidak ada error JavaScript. Perbaikan dari render ini: horizon tidak lagi terpotong tajam di bawah hero (diberi mask memudar), judul seksi tidak tertutup navbar saat lompat lewat menu, dan tabel simulasi muat tanpa scroll ke samping di 1440 px.

@@ -29,7 +29,7 @@ Restart laptop, buka "Ubuntu", buat user Linux. Lalu di Ubuntu:
 sudo apt update && sudo apt install -y python3-venv python3-pip git curl
 ```
 
-## 2. Jadikan repo publik, lalu clone ke laptop
+## 2. Jadikan repo publik (sudah, 20 Des), lalu clone ke laptop
 
 Repo sudah gue buat dan push: https://github.com/SannyDermawan/skyfix-subnet. Aplikasi GitHub Claude hanya boleh membuat repo **privat**, jadi lu yang mengubahnya jadi publik (juri harus bisa membuka): di GitHub buka repo → **Settings** → paling bawah **Danger Zone** → **Change repository visibility** → **Public**.
 
