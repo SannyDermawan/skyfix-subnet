@@ -11,7 +11,7 @@
   const pct = (x) => (x == null ? "—" : Math.round(x * 100) + "%");
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.documentElement.dataset.cards = (new URLSearchParams(location.search).get("cards")) || "bc";
+  document.documentElement.dataset.cards = (new URLSearchParams(location.search).get("cards")) || "s2";
   if (location.hash === "#hero-b") document.body.dataset.hero = "b";
 
   function hav(lat1, lon1, lat2, lon2) {

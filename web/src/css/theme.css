@@ -93,3 +93,54 @@ html[data-cards="bc"] .side-card .big { color: var(--c, #fff); }
 html[data-cards="bc"] .answers li { background: #000 !important; border: 1px solid var(--hair) !important; border-left: 3px solid var(--c, #fff) !important; }
 html[data-cards="bc"] .answers li:first-child { border-color: color-mix(in srgb, var(--c, #fff) 60%, #000) !important; border-left-color: var(--c, #fff) !important; }
 html[data-cards="bc"] .faq-item[open]:not(.closing) { border-left: 3px solid var(--m1) !important; }
+
+/* =====================================================================
+   Elevation system (round 4). Page and cards are designed as one set:
+   page #050507 → card #0f1116 → raised #171a21, all solid and slightly cool (no cream, no grey wash).
+   Edges are a hairline at low white opacity plus a 1px top highlight, so a card reads as lifted,
+   not cut out. Miner colour appears only as an accent. Options: s1 solid, s2 gradient stroke,
+   s3 glass (hero only), s4 bento strip.  ?cards=s1|s2|s3|s4
+   ===================================================================== */
+html[data-cards^="s"] { --page: #050507; --surf: #0f1116; --surf-2: #171a21; --edge: rgba(255,255,255,.085); --edge-hi: rgba(255,255,255,.16);
+  --hl: inset 0 1px 0 rgba(255,255,255,.07); --t1: #f5f6f8; --t2: #b9bcc4; --t3: #8f939c; }
+html[data-cards^="s"] body { background: var(--page); }
+html[data-cards^="s"] .faq-item[open]:not(.closing) { background: var(--surf) !important; box-shadow: var(--hl) !important; }
+html[data-cards^="s"] :is(.glass, .live, .st-stage, .st-card, .faq-item, .sx-more, .st-more, .g-score, .road, .why, .use, .race-card, .game, .bz, .side-card) {
+  background: var(--surf) !important; border: 1px solid var(--edge) !important; box-shadow: var(--hl), 0 24px 48px -28px rgba(0,0,0,.9) !important; }
+html[data-cards^="s"] .bz-node:not(.key):not(.hot) { background: var(--surf-2) !important; border: 1px solid var(--edge) !important; box-shadow: var(--hl) !important; }
+html[data-cards^="s"] :is(.answers > li, .bz-who > li, .tiers > li, .chip, .stepper button, .st-chip, .sx-btn, .seg, .rico, .use-ico, .board-stats span, .badge, .ft-status, .ft-gh, .ft-top, .nb-gh, .nb-burger) {
+  background: var(--surf-2) !important; border: 1px solid var(--edge) !important; box-shadow: var(--hl) !important; }
+html[data-cards^="s"] :is(.glass, .live, .faq-item, .why, .use, .side-card):hover { border-color: var(--edge-hi) !important; }
+html[data-cards^="s"] .faq-item[open]:not(.closing) { border-color: var(--edge-hi) !important; }
+html[data-cards^="s"] :is(.query img, .map-wrap, .g-map, .g-photo-frame, .st-photo-frame, .st-mini) { border-color: var(--edge) !important; }
+html[data-cards^="s"] .nb[data-scrolled="true"] .nb-bar { background-color: var(--surf) !important; border-color: var(--edge) !important; box-shadow: var(--hl) !important; }
+html[data-cards^="s"] .side-card .big { color: var(--t1); }
+html[data-cards^="s"] :is(.side-card .sub2, .side-card .delta, .answers li small) { color: var(--t2) !important; }
+
+/* s1 · elevated solid: miner colour only as a thin top bar and the dot */
+html[data-cards="s1"] .side-card { box-shadow: inset 0 2px 0 var(--c, #fff), 0 24px 48px -28px rgba(0,0,0,.9) !important; }
+html[data-cards="s1"] .answers li { box-shadow: inset 2px 0 0 var(--c, #fff), var(--hl) !important; }
+
+/* s2 · gradient stroke: the edge fades from the miner colour (or white) at the top-left corner */
+html[data-cards="s2"] :is(.glass, .live, .faq-item, .why, .use, .race-card, .game, .bz, .side-card, .answers li) {
+  border: 1px solid transparent !important;
+  background: linear-gradient(var(--fill, var(--surf)), var(--fill, var(--surf))) padding-box,
+              linear-gradient(135deg, var(--c, rgba(255,255,255,.38)) 0%, rgba(255,255,255,.09) 38%, rgba(255,255,255,.05) 100%) border-box !important; }
+html[data-cards="s2"] .answers li { --fill: var(--surf-2); }
+html[data-cards="s2"] .side-card .big { color: var(--c, #fff); }
+
+/* s3 · glass, only for the three hero cards that sit on the horizon; everything else stays solid */
+html[data-cards="s3"] :is(.live, .side-card) {
+  background: rgba(22,25,34,.58) !important; border: 1px solid rgba(255,255,255,.14) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.35) !important; backdrop-filter: blur(18px) saturate(1.35) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 30px 60px -30px rgba(0,0,0,.9) !important; }
+html[data-cards="s3"] .answers li { background: rgba(255,255,255,.045) !important; border-color: rgba(255,255,255,.1) !important; box-shadow: inset 2px 0 0 var(--c, #fff) !important; }
+html[data-cards="s3"] .side-card .big { color: var(--c, #fff); }
+
+/* s4 · bento: solid card with a tinted header strip in the miner colour */
+html[data-cards="s4"] .side-card { background: linear-gradient(color-mix(in srgb, var(--c, #fff) 16%, var(--surf)) 0 0) top / 100% 58px no-repeat, var(--surf) !important; }
+html[data-cards="s4"] .side-card h3 { color: #fff; }
+html[data-cards="s4"] .answers li { background: color-mix(in srgb, var(--c, #fff) 9%, var(--surf-2)) !important; }
+html[data-cards="s4"] .live .live-head { margin: -14px -16px 10px; padding: 14px 16px 12px; background: var(--surf-2); border-bottom: 1px solid var(--edge); border-radius: var(--radius) var(--radius) 0 0; }
+html[data-cards="s4"] .side-card .big { color: var(--c, #fff); }
+html[data-cards^="s"] .sx-btn.primary { background: #fff !important; color: #000 !important; border-color: #fff !important; }
