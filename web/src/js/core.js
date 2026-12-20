@@ -140,9 +140,10 @@
   $("#nextTask").onclick = () => go(1);
   // autoplay through real tasks; pauses on hover, focus and while trying
   const bar = $("#autoBar");
+  let heroVisible = true;
   function restartAuto() {
     clearInterval(timer);
-    if (reduce || paused || trying || samples.length < 2) { bar && bar.classList.remove("run"); return; }
+    if (reduce || paused || trying || !heroVisible || samples.length < 2) { bar && bar.classList.remove("run"); return; }
     if (bar) { bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run"); }
     timer = setInterval(() => { idx = (idx + 1) % samples.length; drawTask(); if (bar) { bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run"); } }, 7000);
   }
@@ -207,7 +208,6 @@
     requestAnimationFrame(() => {
       const h = document.documentElement.scrollHeight - innerHeight;
       if (prog) prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
-      if (earth && !reduce && scrollY < 1400) earth.style.transform = `translateY(${scrollY * 0.18}px)`;
       ticking = false;
     });
   }
@@ -251,6 +251,15 @@
     onView(n, () => n.classList.add("in"));
   });
 
+  // pause what nobody can see: hero autoplay off-screen, looping CSS animations in off-screen sections
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((es) => { heroVisible = es[0].isIntersecting; restartAuto(); }).observe(liveCard);
+    const off = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-off", !e.isIntersecting)), { rootMargin: "200px 0px" });
+    $$("main > section, .band, .hero").forEach((n) => off.observe(n));
+  }
+
   drawTask();
   restartAuto();
+  // let every section lay out once (so its real height is remembered), then let the browser skip off-screen ones
+  addEventListener("load", () => setTimeout(() => requestAnimationFrame(() => document.documentElement.classList.add("cv-ready")), 300));
 })();

@@ -219,7 +219,7 @@ pre { margin: 0 0 10px; padding: 14px; border-radius: 12px; background: rgba(0,0
 
 /* ---------- global motion (core.js) ---------- */
 .progress { position: fixed; left: 0; top: 0; right: 0; height: 2px; z-index: 60; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--m1), var(--m3), #fff); box-shadow: 0 0 10px rgba(140,166,255,.6); pointer-events: none; }
-.cursor-glow { position: fixed; left: 0; top: 0; width: 600px; height: 600px; border-radius: 50%; pointer-events: none; z-index: 0; background: radial-gradient(closest-side, rgba(120,150,255,.07), transparent 70%); transform: translate(-999px, -999px); transition: transform .25s linear; }
+.cursor-glow { position: fixed; left: 0; top: 0; width: 600px; height: 600px; border-radius: 50%; pointer-events: none; z-index: 0; will-change: transform; background: radial-gradient(closest-side, rgba(120,150,255,.07), transparent 70%); transform: translate(-999px, -999px); transition: transform .25s linear; }
 main, footer { position: relative; z-index: 1; }
 .glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.06), transparent 60%); }
 .glass:hover::after { opacity: 1; }
@@ -230,7 +230,7 @@ main, footer { position: relative; z-index: 1; }
 .auto-bar.run i { animation: autobar 7s linear forwards; }
 @keyframes autobar { to { transform: scaleX(1); } }
 .live.swap .query img, .live.swap .map-wrap img { animation: swapin .55s var(--ease); }
-@keyframes swapin { from { opacity: .2; filter: blur(6px) saturate(.6); transform: scale(1.02); } to { opacity: 1; } }
+@keyframes swapin { from { opacity: .25; transform: scale(1.015); } to { opacity: 1; transform: none; } }
 .answers li { animation: rise .5s var(--ease) both; animation-delay: var(--d, 0s); }
 #mapSvg .pin { opacity: 0; animation: pinin .5s var(--ease) forwards; animation-delay: var(--d, 0s); transform-box: fill-box; transform-origin: center; }
 #mapSvg .pin-line { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw .9s var(--ease) forwards; animation-delay: inherit; }
@@ -241,3 +241,16 @@ main, footer { position: relative; z-index: 1; }
   .answers li, #mapSvg .pin, #mapSvg .pin-line, .live.swap img { animation: none; opacity: 1; stroke-dashoffset: 0; }
   .cursor-glow, .auto-bar { display: none; }
 }
+
+/* ---------- scroll performance ----------
+   Glass cards sit on a near-black page, so a backdrop blur adds nothing visible but costs a full
+   re-blur of every card on every scrolled frame. Same look, solid tint instead. */
+.glass, .side-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.side-card { background: linear-gradient(180deg, rgba(30,30,33,.92), rgba(12,12,13,.92)); }
+/* the big horizon is painted once and never moves */
+.earth { contain: strict; }
+/* sections out of view stop their looping animations */
+.is-off *, .is-off *::before, .is-off *::after { animation-play-state: paused !important; }
+/* skip layout and paint of sections far off-screen; sizes are remembered once seen */
+#problem, #answer, #how, #anti, #play, #board, #docs, #faq { contain-intrinsic-size: auto 1000px; }
+.cv-ready :is(#problem, #answer, #how, #anti, #play, #board, #docs, #faq) { content-visibility: auto; }
