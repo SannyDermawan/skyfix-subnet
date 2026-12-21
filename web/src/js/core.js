@@ -11,7 +11,7 @@
   const pct = (x) => (x == null ? "—" : Math.round(x * 100) + "%");
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.documentElement.dataset.cards = (new URLSearchParams(location.search).get("cards")) || "a";
+  document.documentElement.dataset.cards = (new URLSearchParams(location.search).get("cards")) || "lg";
   if (location.hash === "#hero-b") document.body.dataset.hero = "b";
 
   function hav(lat1, lon1, lat2, lon2) {
@@ -203,6 +203,85 @@
   sideCard($("#sideLeft"), uids[1]);
   sideCard($("#sideRight"), uids[0]);
   // hero scene: a real aerial map behind the glass, and one warm light under the live panel
+  // ---------- liquid glass ----------
+  // Each hero glass holds its own copy of the aerial photo, aligned pixel for pixel with the photo behind it,
+  // and runs it through an SVG filter: a light blur, a displacement map that bends the image inward along a
+  // 32px rim (the lens edge of thick glass), and a saturation lift. The filter runs on a static element, so
+  // the browser draws it once and scrolling costs nothing (a live backdrop-filter is redone every frame).
+  {
+    const glass = $$(".stage .live, .stage .side-card");
+    const tex = $(".hs-tex"), scene = $(".hero-scene");
+    const photo = tex && (getComputedStyle(tex).backgroundImage.match(/url\([^)]*\)/) || [])[0];
+    if (document.documentElement.dataset.cards === "lg" && glass.length && photo) {
+      const NS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("width", "0"); svg.setAttribute("height", "0"); svg.setAttribute("aria-hidden", "true");
+      svg.style.position = "absolute";
+      document.body.appendChild(svg);
+      const mapFor = (w, h, r, band) => {
+        const c = document.createElement("canvas"); c.width = w; c.height = h;
+        const ctx = c.getContext("2d"), im = ctx.createImageData(w, h), d = im.data;
+        const hw = w / 2, hh = h / 2;
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const px = x + 0.5 - hw, py = y + 0.5 - hh;
+          const qx = Math.abs(px) - (hw - r), qy = Math.abs(py) - (hh - r);
+          const ox = Math.max(qx, 0), oy = Math.max(qy, 0), out = Math.hypot(ox, oy);
+          const e = -(out + Math.min(Math.max(qx, qy), 0) - r);
+          let dx = 0, dy = 0;
+          if (e > 0 && e < band) {
+            let nx, ny;
+            if (qx > 0 && qy > 0) { nx = ox / out; ny = oy / out; } else if (qx > qy) { nx = 1; ny = 0; } else { nx = 0; ny = 1; }
+            const t = 1 - e / band, m = t * t;
+            dx = -Math.sign(px) * nx * m; dy = -Math.sign(py) * ny * m;
+          }
+          const i = (y * w + x) * 4;
+          d[i] = 128 + dx * 127; d[i + 1] = 128 + dy * 127; d[i + 2] = 128; d[i + 3] = 255;
+        }
+        ctx.putImageData(im, 0, 0);
+        return c.toDataURL();
+      };
+      const filterFor = (i, w, h, r) => {
+        const id = `lg-${i}-${w}x${h}`;
+        if (document.getElementById(id)) return id;
+        const old = svg.querySelector(`[id^="lg-${i}-"]`); if (old) old.remove();
+        const f = document.createElementNS(NS, "filter");
+        f.setAttribute("id", id); f.setAttribute("x", "0"); f.setAttribute("y", "0");
+        f.setAttribute("width", w); f.setAttribute("height", h);
+        f.setAttribute("filterUnits", "userSpaceOnUse"); f.setAttribute("primitiveUnits", "userSpaceOnUse");
+        f.setAttribute("color-interpolation-filters", "sRGB");
+        f.innerHTML = `<feGaussianBlur in="SourceGraphic" stdDeviation="1.6" edgeMode="duplicate" result="b"/>
+          <feImage color-interpolation-filters="sRGB" href="${mapFor(w, h, r, 32)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>
+          <feDisplacementMap color-interpolation-filters="sRGB" in="b" in2="m" scale="96" xChannelSelector="R" yChannelSelector="G" result="d"/>
+          <feColorMatrix in="d" type="saturate" values="1.6"/>`;
+        svg.appendChild(f);
+        return id;
+      };
+      const IW = 1440, IH = 900; // hero-aerial.jpg
+      const sync = () => {
+        const bw = tex.offsetWidth, bh = tex.offsetHeight;
+        if (!bw || !bh) return;
+        const s = Math.max(bw / IW, bh / IH), iw = IW * s, ih = IH * s;
+        const px = (bw - iw) * 0.5, py = (bh - ih) * 0.34;
+        glass.forEach((el, i) => {
+          let bg = el.querySelector(":scope > .lg-bg");
+          if (!bg) { bg = document.createElement("i"); bg.className = "lg-bg"; bg.setAttribute("aria-hidden", "true"); el.prepend(bg); }
+          const w = el.offsetWidth, h = el.offsetHeight;
+          if (w < 40 || h < 40) return;
+          const gx = scene.offsetLeft - el.offsetLeft, gy = scene.offsetTop - el.offsetTop;
+          bg.style.background = `linear-gradient(#04060d 0, rgba(4,6,13,0) 170px) ${gx}px ${gy}px / ${bw}px ${bh}px no-repeat,
+            radial-gradient(75% 70% at 50% 45%, transparent 45%, rgba(4,6,13,.6) 100%) ${gx}px ${gy}px / ${bw}px ${bh}px no-repeat,
+            ${photo} ${gx + px}px ${gy + py}px / ${iw}px ${ih}px no-repeat`;
+          const r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 22;
+          bg.style.filter = `url(#${filterFor(i, w, h, r)})`;
+        });
+      };
+      sync();
+      document.documentElement.classList.add("lg-static");
+      let rt; const later = () => { clearTimeout(rt); rt = setTimeout(sync, 120); };
+      if ("ResizeObserver" in window) { const ro = new ResizeObserver(later); glass.forEach((el) => ro.observe(el)); ro.observe(tex); }
+      addEventListener("resize", later, { passive: true });
+    }
+  }
   {
     const sc = $(".hero-scene");
     const pick = samples[bestSampleIndex] || samples[0];

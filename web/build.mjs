@@ -97,6 +97,10 @@ const pick = (dir, ext) => ORDER.map((n) => path.join(src, dir, `${n}.${ext}`)).
 let css = pick("css", "css").map((f) => fs.readFileSync(f, "utf8")).join("\n");
 const js = pick("js", "js").map((f) => `/* ${path.basename(f)} */\n` + fs.readFileSync(f, "utf8")).join("\n");
 const fontPath = path.join(here, "public/fonts/InterTight-latin-var.woff2");
+// images under public/img: served from /img on Vercel, inlined as data URIs in the single-file build
+const imgDir = path.join(here, "public/img");
+const imgs = fs.existsSync(imgDir) ? fs.readdirSync(imgDir) : [];
+if (single) for (const f of imgs) css = css.split(`url("/img/${f}")`).join(`url(data:image/${f.endsWith(".png") ? "png" : "jpeg"};base64,${fs.readFileSync(path.join(imgDir, f)).toString("base64")})`);
 if (single) css = css.replace('url("/fonts/InterTight-latin-var.woff2")', `url(data:font/woff2;base64,${fs.readFileSync(fontPath).toString("base64")})`);
 const json = JSON.stringify(DATA).replace(/</g, "\\u003c");
 html = html.replace("<!--STYLE-->", () => `<style>\n${css}\n</style>`)
@@ -104,5 +108,7 @@ html = html.replace("<!--STYLE-->", () => `<style>\n${css}\n</style>`)
   .replace("<!--SCRIPT-->", () => `<script>\n${js}\n</script>`);
 fs.mkdirSync(path.join(out, "fonts"), { recursive: true });
 fs.copyFileSync(fontPath, path.join(out, "fonts/InterTight-latin-var.woff2"));
+fs.mkdirSync(path.join(out, "img"), { recursive: true });
+for (const f of imgs) fs.copyFileSync(path.join(imgDir, f), path.join(out, "img", f));
 fs.writeFileSync(path.join(out, single ? "single.html" : "index.html"), html);
 console.log(`built ${single ? "single.html" : "index.html"}: ${(html.length / 1024).toFixed(0)} KB · live=${live ? live.source : "none"} · runs=${runs.length} · sim=${sim ? sim.tasks + " tasks" : "none"}`);

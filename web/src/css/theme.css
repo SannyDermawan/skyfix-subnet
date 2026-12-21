@@ -119,15 +119,15 @@ html[data-cards^="s"] .sx-btn.primary { background: #fff !important; color: #000
    Live backdrop-filter is used only on the hero panel and the two hero miner cards. Below the fold the
    "glass" is a translucent tint over light that is already soft, so scrolling stays cheap.
    ===================================================================== */
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) {
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) {
   --page: #04060d; --t1: #f6f7fb; --t2: #c3c8d6; --t3: #9aa1b3;
   --cl: #ffc21a; --cr: #00e0b8; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) body { background: var(--page); }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) body { background: var(--page); }
 
 /* hero scene */
 .hero-scene { display: none; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .stage { isolation: isolate; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .hero-scene {
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .stage { isolation: isolate; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .hero-scene {
   display: block; position: absolute; z-index: -1; inset: -70px -140px -90px; pointer-events: none; contain: strict; }
 .hs-tex { position: absolute; inset: 0; background: var(--scene, none) center / 560px auto repeat;
   filter: grayscale(.55) brightness(.5) contrast(1.05); opacity: .5;
@@ -140,7 +140,7 @@ html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .hero-scene {
 
 /* one fixed light field behind the whole page: rasterised once, never repainted while scrolling.
    Below the fold every card is a translucent tint over this already-soft light, so it reads as glass. */
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) body::before {
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(70vw 46vh at 50% 108%, rgba(255,110,20,.16), transparent 72%),
               radial-gradient(60vw 40vh at 50% -12%, rgba(255,110,20,.06), transparent 72%); }
@@ -178,14 +178,14 @@ html[data-cards="c"] {
   --k-bg: rgba(255,255,255,.08); --k-bd: rgba(255,255,255,.16); }
 
 /* flat cards (below the fold, no backdrop-filter) */
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) :is(.glass, .st-stage, .st-card, .faq-item, .sx-more, .st-more, .g-score, .road, .why, .use, .race-card, .game, .money, .loop-wrap, .bz, .tiers li) {
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) :is(.glass, .st-stage, .st-card, .faq-item, .sx-more, .st-more, .g-score, .road, .why, .use, .race-card, .game, .money, .loop-wrap, .bz, .tiers li) {
   background: var(--f-bg) !important; border: 1px solid var(--f-bd) !important; box-shadow: var(--f-sh) !important;
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .faq-item[open]:not(.closing) { background: var(--f-bg) !important; border-color: rgba(255,255,255,.22) !important; box-shadow: var(--f-sh) !important; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) :is(.glass, .faq-item, .why, .use, .bz):hover { border-color: rgba(255,255,255,.24) !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .faq-item[open]:not(.closing) { background: var(--f-bg) !important; border-color: rgba(255,255,255,.22) !important; box-shadow: var(--f-sh) !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) :is(.glass, .faq-item, .why, .use, .bz):hover { border-color: rgba(255,255,255,.24) !important; }
 
 /* hero: the live panel and the two miner cards are real glass */
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .stage :is(.live, .side-card) {
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .stage :is(.live, .side-card) {
   position: relative; background: var(--h-bg) !important; border: 1px solid var(--h-bd) !important; box-shadow: var(--h-sh) !important;
   -webkit-backdrop-filter: var(--h-bf) !important; backdrop-filter: var(--h-bf) !important; }
 
@@ -211,27 +211,27 @@ html[data-cards="c"] .stage .side-card::before {
 .is-off .stage :is(.live, .side-card)::before, .hero.is-off .stage *::before { animation-play-state: paused; }
 
 /* small controls and rows: same family, one step quieter */
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) :is(.answers > li, .bz-who > li, .chip, .stepper button, .st-chip, .sx-btn, .seg, .rico, .use-ico, .board-stats span, .badge, .ft-status, .ft-gh, .ft-top, .nb-gh, .nb-burger, .st-phases li) {
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) :is(.answers > li, .bz-who > li, .chip, .stepper button, .st-chip, .sx-btn, .seg, .rico, .use-ico, .board-stats span, .badge, .ft-status, .ft-gh, .ft-top, .nb-gh, .nb-burger, .st-phases li) {
   background: var(--k-bg) !important; border: 1px solid var(--k-bd) !important; box-shadow: none !important; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .bz-node:not(.key):not(.hot),
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .mf-node:not(.key),
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .loop-node:not(.key) { background: var(--k-bg) !important; border: 1px solid var(--k-bd) !important; box-shadow: none !important; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .answers > li { box-shadow: inset 2px 0 0 var(--c, #fff) !important; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) :is(.chip, .stepper button, .st-chip, .sx-btn, .ft-gh, .ft-top, .nb-gh):hover { background: rgba(255,255,255,.16) !important; border-color: rgba(255,255,255,.32) !important; color: #fff !important; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .chip[aria-pressed="true"],
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .sx-btn.primary { background: #fff !important; color: #000 !important; border-color: #fff !important; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .nb[data-scrolled="true"] .nb-bar,
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .nb[data-open="true"] .nb-bar {
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .bz-node:not(.key):not(.hot),
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .mf-node:not(.key),
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .loop-node:not(.key) { background: var(--k-bg) !important; border: 1px solid var(--k-bd) !important; box-shadow: none !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .answers > li { box-shadow: inset 2px 0 0 var(--c, #fff) !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) :is(.chip, .stepper button, .st-chip, .sx-btn, .ft-gh, .ft-top, .nb-gh):hover { background: rgba(255,255,255,.16) !important; border-color: rgba(255,255,255,.32) !important; color: #fff !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .chip[aria-pressed="true"],
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .sx-btn.primary { background: #fff !important; color: #000 !important; border-color: #fff !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .nb[data-scrolled="true"] .nb-bar,
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .nb[data-open="true"] .nb-bar {
   background-color: rgba(9,13,28,.9) !important; border-color: rgba(255,255,255,.14) !important;
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.12) !important; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) :is(.query img, .map-wrap, .g-map, .g-photo-frame, .st-photo-frame, .st-mini) { border-color: rgba(255,255,255,.16) !important; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .side-card .big { color: var(--c, #fff); }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) :is(.side-card .sub2, .side-card .delta, .answers li small) { color: var(--t2) !important; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) :is(.live-meta, figcaption, .eyebrow, .sx-kicker, .faq-kicker, .bz-k, .why-src, .ft-credit, .ft-note, .ft-col h3, .bz-plan, .bz-road span, .st-card p, .use p, .faq-n, .g-note, .race-foot) { color: var(--t3) !important; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .bz-node:not(.key) span { color: var(--t3) !important; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .bz-node.key span { color: #333 !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) :is(.query img, .map-wrap, .g-map, .g-photo-frame, .st-photo-frame, .st-mini) { border-color: rgba(255,255,255,.16) !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .side-card .big { color: var(--c, #fff); }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) :is(.side-card .sub2, .side-card .delta, .answers li small) { color: var(--t2) !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) :is(.live-meta, figcaption, .eyebrow, .sx-kicker, .faq-kicker, .bz-k, .why-src, .ft-credit, .ft-note, .ft-col h3, .bz-plan, .bz-road span, .st-card p, .use p, .faq-n, .g-note, .race-foot) { color: var(--t3) !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .bz-node:not(.key) span { color: var(--t3) !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .bz-node.key span { color: #333 !important; }
 @media (prefers-reduced-motion: reduce) { html[data-cards="c"] .stage :is(.live, .side-card)::before { animation: none; } }
-@media (max-width: 760px) { html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .hero-scene { inset: -40px -20px -60px; } }
+@media (max-width: 760px) { html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .hero-scene { inset: -40px -20px -60px; } }
 
 /* round 6 · one focal point. The live panel is the brightest glass on the page; the two miner cards
    step back (dimmer glass, no rim) until hovered. Miner colours stay only where they carry data:
@@ -240,6 +240,75 @@ html[data-cards="a"] .stage .side-card { background: rgba(255,255,255,.045), rgb
   border-color: rgba(255,255,255,.1) !important; box-shadow: 0 30px 60px -34px rgba(0,0,0,.9) !important;
   -webkit-backdrop-filter: blur(12px) !important; backdrop-filter: blur(12px) !important; }
 html[data-cards="a"] .stage .side-card::before { display: none !important; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .stage .side-card > * { opacity: .74; transition: opacity .3s; }
-html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .stage .side-card:hover > * { opacity: 1; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .stage .side-card > * { opacity: .74; transition: opacity .3s; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"], [data-cards="lg"]) .stage .side-card:hover > * { opacity: 1; }
 html[data-cards="a"] .stage .live { box-shadow: var(--h-sh), 0 0 0 1px rgba(255,150,70,.10), 0 40px 120px -40px rgba(255,110,20,.35) !important; }
+
+/* =====================================================================
+   Round 7 · Liquid Glass, built the way Apple's material behaves (?cards=lg, default)
+   References: Apple's Liquid Glass (WWDC 2025: translucent, refracts what is behind it, specular
+   highlights), Aave's "Building Glass for the Web" and kube.io-style SVG displacement refraction.
+   1. Something real to look through: a NAIP aerial photo of Austin, TX (2022) is the ground under the
+      horizon, so the glass has colour and straight lines to bend.
+   2. Lensing: in Chromium each hero glass gets an SVG displacement map (built in core.js) that bends the
+      backdrop inward along a 26px rim, like the edge of a thick lens. Other engines get blur + saturate.
+   3. Light: a 1.5px specular ring that is brightest at the top-left and bottom-right corners, a soft
+      sheen across the top, and a dark contact shadow below. Tint is a thin smoke, not grey paint.
+   ===================================================================== */
+html[data-cards="lg"] {
+  --h-bg: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,0) 38%), linear-gradient(rgba(8,11,20,.34), rgba(8,11,20,.5));
+  --h-bf: blur(14px) saturate(170%) brightness(1.05);
+  --h-bd: transparent;
+  --h-sh: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.07), inset 0 -18px 32px -24px rgba(255,255,255,.12), 0 28px 60px -22px rgba(0,0,0,.75), 0 2px 6px rgba(0,0,0,.3);
+  --spec: linear-gradient(135deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 12%, rgba(255,255,255,.06) 32%, rgba(255,255,255,0) 50%, rgba(255,255,255,.06) 68%, rgba(255,255,255,.3) 88%, rgba(255,255,255,.75) 100%);
+  --f-bg: transparent;
+  --f-bd: rgba(255,255,255,.09);
+  --f-sh: inset 1px 1px 0 rgba(255,255,255,.3), inset -1px -1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.05), inset 0 14px 26px -18px rgba(255,255,255,.1);
+  --k-bg: rgba(255,255,255,.035); --k-bd: rgba(255,255,255,.16); }
+
+/* the ground: a real aerial photo under the horizon */
+html[data-cards="lg"] .hero-scene { inset: -40px auto -260px calc(50% - 50vw); width: 100vw; left: calc(50% - 50vw); right: auto; contain: strict; }
+html[data-cards="lg"] .hs-tex { opacity: 1; filter: none; background: radial-gradient(75% 70% at 50% 45%, transparent 45%, rgba(4,6,13,.6) 100%), url("/img/hero-aerial.jpg") center 34% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 170px, #000 calc(100% - 300px), transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(transparent 0, #000 170px, #000 calc(100% - 300px), transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-composite: intersect; }
+html[data-cards="lg"] .hs-c { display: none; }
+html[data-cards="lg"] .earth { background: radial-gradient(closest-side, #04060d 96.6%, rgba(var(--warm), .42) 98.6%, rgba(var(--warm), .05) 99.6%, transparent 100%) !important; }
+
+/* hero glass */
+html[data-cards="lg"] .stage :is(.live, .side-card) { background: var(--h-bg) !important; border: 0 !important; box-shadow: var(--h-sh) !important;
+  -webkit-backdrop-filter: var(--h-bf) !important; backdrop-filter: var(--h-bf) !important; }
+/* with JS: the glass carries its own refracted copy of the photo (.lg-bg) and the smoke tint on ::after */
+html.lg-static[data-cards="lg"] .stage :is(.live, .side-card) { background: none !important; isolation: isolate; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.lg-static[data-cards="lg"] .stage .lg-bg { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; overflow: hidden; }
+html.lg-static[data-cards="lg"] .stage :is(.live, .side-card)::after { content: "" !important; display: block !important; position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit; pointer-events: none; opacity: 1 !important; background: var(--h-bg) !important; transition: none; }
+html[data-cards="lg"] .stage :is(.live, .side-card)::before {
+  content: "" !important; display: block !important; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 3;
+  background: var(--spec) !important; opacity: .9;
+  -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000); mask-composite: exclude; }
+html[data-cards="lg"] .stage .live { border-radius: 26px !important; }
+html[data-cards="lg"] .stage .side-card { border-radius: 22px !important; }
+html[data-cards="lg"] .stage .side-card > * { opacity: 1; }
+html[data-cards="lg"] .stage .side-card { --h-bg: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0) 40%), linear-gradient(rgba(8,11,20,.42), rgba(8,11,20,.58)); }
+/* the boxes inside the panel are glass too: clear, with a light top edge */
+html[data-cards="lg"] .stage .answers > li { background: rgba(8,11,20,.42) !important; border: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.08), inset 3px 0 0 var(--c, #fff) !important; border-radius: 14px !important; }
+html[data-cards="lg"] .stage :is(.query img, .map-wrap) { border: 0 !important; border-radius: 16px !important; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 10px 24px -12px rgba(0,0,0,.7); }
+html[data-cards="lg"] .stage :is(.chip, .stepper button) { background: rgba(255,255,255,.1) !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(255,255,255,.1) !important; }
+html[data-cards="lg"] .stage :is(.live-meta, figcaption) { color: #d4d9e4 !important; }
+
+/* below the fold: the same material language without live blur (rim light on two corners, top sheen) */
+html[data-cards="lg"] :is(.glass, .st-stage, .st-card, .faq-item, .sx-more, .st-more, .g-score, .road, .why, .use, .race-card, .game, .money, .loop-wrap, .bz) { border-color: transparent !important; border-radius: 22px; }
+html[data-cards="lg"] .faq-item[open]:not(.closing) { border-color: transparent !important; background: transparent !important; box-shadow: inset 1px 1px 0 rgba(255,255,255,.45), inset -1px -1px 0 rgba(255,255,255,.18), inset 0 0 0 1px rgba(255,255,255,.07), inset 0 18px 32px -20px rgba(255,255,255,.14) !important; }
+html[data-cards="lg"] :is(.glass, .faq-item, .why, .use, .bz):hover { border-color: transparent !important; box-shadow: inset 1px 1px 0 rgba(255,255,255,.45), inset -1px -1px 0 rgba(255,255,255,.18), inset 0 0 0 1px rgba(255,255,255,.07), inset 0 18px 32px -20px rgba(255,255,255,.14) !important; }
+
+/* nav pill: Apple uses Liquid Glass for floating controls, so the pill gets it too (no live blur while scrolling) */
+html[data-cards="lg"] .nb[data-scrolled="true"] .nb-bar, html[data-cards="lg"] .nb[data-open="true"] .nb-bar {
+  background-color: rgba(10,13,22,.86) !important; border-color: transparent !important;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.3), inset -1px -1px 0 rgba(255,255,255,.1), 0 12px 30px -12px rgba(0,0,0,.7) !important; }
+/* Chromium drops an SVG backdrop filter on a transformed box, and real glass panes don't need the tilt:
+   the lg side cards stand straight */
+html[data-cards="lg"] .stage .side-card { transform: none !important; translate: none !important; }
