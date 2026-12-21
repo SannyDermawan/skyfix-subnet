@@ -130,21 +130,20 @@ html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .stage { isolation
 html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .hero-scene {
   display: block; position: absolute; z-index: -1; inset: -70px -140px -90px; pointer-events: none; contain: strict; }
 .hs-tex { position: absolute; inset: 0; background: var(--scene, none) center / 560px auto repeat;
-  filter: saturate(1.25) brightness(.62) contrast(1.05); opacity: .55;
+  filter: grayscale(.55) brightness(.5) contrast(1.05); opacity: .5;
   -webkit-mask-image: radial-gradient(62% 70% at 50% 55%, #000 40%, transparent 100%), linear-gradient(transparent, #000 24%, #000 76%, transparent); -webkit-mask-composite: source-in;
   mask-image: radial-gradient(62% 70% at 50% 55%, #000 40%, transparent 100%), linear-gradient(transparent, #000 24%, #000 76%, transparent); mask-composite: intersect; }
 .hs-b { position: absolute; border-radius: 50%; }
-.hs-l { left: 2%; top: 14%; width: 520px; height: 420px; background: radial-gradient(closest-side, color-mix(in srgb, var(--cl) 50%, transparent), transparent); }
-.hs-r { right: 2%; top: 10%; width: 520px; height: 440px; background: radial-gradient(closest-side, color-mix(in srgb, var(--cr) 46%, transparent), transparent); }
-.hs-c { left: 50%; top: -6%; width: 900px; height: 520px; margin-left: -450px; background: radial-gradient(closest-side, rgba(61,139,255,.42), rgba(255,110,20,.16) 60%, transparent); }
+.hs-l, .hs-r { display: none; }
+/* one warm light, centred under the live panel: the eye lands on the panel first */
+.hs-c { left: 50%; top: 4%; width: 1100px; height: 640px; margin-left: -550px; background: radial-gradient(closest-side, rgba(255,122,34,.34), rgba(255,110,20,.10) 55%, transparent); }
 
 /* one fixed light field behind the whole page: rasterised once, never repainted while scrolling.
    Below the fold every card is a translucent tint over this already-soft light, so it reads as glass. */
 html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(42vw 46vh at 28% 30%, rgba(0,224,184,.24), transparent 72%),
-              radial-gradient(46vw 52vh at 74% 58%, rgba(61,139,255,.30), transparent 72%),
-              radial-gradient(56vw 36vh at 42% 100%, rgba(255,110,20,.24), transparent 72%); }
+  background: radial-gradient(70vw 46vh at 50% 108%, rgba(255,110,20,.16), transparent 72%),
+              radial-gradient(60vw 40vh at 50% -12%, rgba(255,110,20,.06), transparent 72%); }
 /* style tokens. h- = hero glass (live blur), f- = flat glass below the fold, k- = small controls */
 html[data-cards="a"] {
   --h-bg: linear-gradient(150deg, rgba(255,255,255,.16), rgba(255,255,255,.05) 34%, rgba(255,255,255,.025) 70%, rgba(255,255,255,.06));
@@ -233,3 +232,14 @@ html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .bz-node:not(.key)
 html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .bz-node.key span { color: #333 !important; }
 @media (prefers-reduced-motion: reduce) { html[data-cards="c"] .stage :is(.live, .side-card)::before { animation: none; } }
 @media (max-width: 760px) { html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .hero-scene { inset: -40px -20px -60px; } }
+
+/* round 6 · one focal point. The live panel is the brightest glass on the page; the two miner cards
+   step back (dimmer glass, no rim) until hovered. Miner colours stay only where they carry data:
+   the dot, the big number, the sparkline and the answer rows. */
+html[data-cards="a"] .stage .side-card { background: rgba(255,255,255,.045), rgba(5,8,20,.5) !important;
+  border-color: rgba(255,255,255,.1) !important; box-shadow: 0 30px 60px -34px rgba(0,0,0,.9) !important;
+  -webkit-backdrop-filter: blur(12px) !important; backdrop-filter: blur(12px) !important; }
+html[data-cards="a"] .stage .side-card::before { display: none !important; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .stage .side-card > * { opacity: .74; transition: opacity .3s; }
+html:is([data-cards="a"], [data-cards="b"], [data-cards="c"]) .stage .side-card:hover > * { opacity: 1; }
+html[data-cards="a"] .stage .live { box-shadow: var(--h-sh), 0 0 0 1px rgba(255,150,70,.10), 0 40px 120px -40px rgba(255,110,20,.35) !important; }

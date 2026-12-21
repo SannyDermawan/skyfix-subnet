@@ -202,15 +202,11 @@
   }
   sideCard($("#sideLeft"), uids[1]);
   sideCard($("#sideRight"), uids[0]);
-  // hero scene: a real aerial map behind the glass, and a bloom in each miner's own colour behind its card
+  // hero scene: a real aerial map behind the glass, and one warm light under the live panel
   {
-    const sc = $(".hero-scene"), stage = $(".stage");
+    const sc = $(".hero-scene");
     const pick = samples[bestSampleIndex] || samples[0];
     if (sc && pick) sc.style.setProperty("--scene", `url(${img(pick.map_b64)})`);
-    if (stage) {
-      if (uids[1]) stage.style.setProperty("--cl", miners[uids[1]].hex);
-      if (uids[0]) stage.style.setProperty("--cr", miners[uids[0]].hex);
-    }
   }
 
   // ---------- global motion ----------
