@@ -60,8 +60,6 @@ TWAPcast, TaoTell, Tickmark, ProofCraft, GateGolf (testnet 738), Witness (testne
 
 - **Global Subnet Hackathon**: Proven disebut sebagai contoh proyek kuat ("decentralized software verification ... mutation testing", 3 validator + 10 miner di testnet). Halaman tidak mencantumkan pemenang. https://www.hackquest.io/hackathons/Bittensor-Global-Subnet-Hackathon [dok]
 - **Subnet Ideathon**: semua hadiah tertulis "TBD", tidak menyebut Proven. Kriteria juara: desain insentif, peran miner/validator jelas, kredibilitas use case, konsistensi desain dengan perilaku testnet. https://www.hackquest.io/hackathons/Bittensor-Subnet-Ideathon [dok]
-- **Colpero**: pemenang Crypto World's Fair (Colosseum), DePIN, Solana. Klaim tim: 24× lebih akurat dari GPS di penerbangan kedua, lompatan GPS 10 m terdeteksi < 2 detik (klaim, tanpa metodologi). Halaman menautkan `github.com/lucatrevisanii/colpero`, tapi pencarian GitHub API untuk "colpero" mengembalikan 0 repo publik → masih privat/tidak publik. https://colosseum.com/projects/explore/colpero [dok][uji]
-- **Video YouTube Colpero** (pitch dan demo): tidak terbaca, layanan fetch kena batas kuota situs. Tidak memengaruhi build. [belum]
 - **Grup Telegram / Discord**: tidak dibuka (urusan pemilik).
 
 ---
@@ -234,7 +232,6 @@ File: `referensi/keyart-referensi.png` (736×1324 px, screenshot satu halaman pe
 ## 8. Belum bisa dicek dari sini
 
 - Ketentuan layanan Planetary Computer (halaman JS).
-- Video YouTube Colpero (fetch kena batas kuota).
 - Isi grup Telegram dan Discord (urusan pemilik).
 - Domain/handle X "Skyfix".
 - Perilaku nyata pengecualian permit pemilik dan reveal commit-reveal → diuji di localnet pada Langkah 2.

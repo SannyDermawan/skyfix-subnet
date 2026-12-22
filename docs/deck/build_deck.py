@@ -75,8 +75,7 @@ slides = [
     ("Market relevance · 15%", """<ul>
       <li><b>GPS interference is rising.</b> GPS signal-loss events on airline flights +220% from 2021 to 2024 (IATA flight data, via EASA, Jun 2025). India logged 1,951 GNSS interference reports from Nov 2023 to Nov 2025 (Civil Aviation Ministry, via GPS World).</li>
       <li><b>The camera is a backup a jammer can't touch.</b> Match the downward photo to an aerial map and you know where you are.</li>
-      <li><b>Civil buyers, Indonesia first:</b> farm spraying and mapping (Terra Drone + Yanmar: ~120 ag drones to Indonesia in 2025; Terra Agri: 200,000+ ha flown), then inspection and delivery, then disaster mapping. No military use.</li>
-      <li>Problem inspired by Colpero (Colosseum winner). Their code is private and not used; Skyfix turns one team's model into an open competition.</li></ul>"""),
+      <li><b>Civil buyers, Indonesia first:</b> farm spraying and mapping (Terra Drone + Yanmar: ~120 ag drones to Indonesia in 2025; Terra Agri: 200,000+ ha flown), then inspection and delivery, then disaster mapping. No military use.</li></ul>"""),
     ("How it works", f"""<div class="steps"><div><b>1 · Validator</b><p>Cuts a drone-like photo from NAIP imagery of another year, random rotation, scale, tilt, haze, clouds. Seed = HMAC(secret, block hash).</p></div>
       <div><b>2 · Miners</b><p>POST /v1/localize over HTTP, signed with btauth/1. Answer lat, lon, radius. Any model.</p></div>
       <div><b>3 · Score → chain</b><p>Error in metres, score = exp(−e/30 m), EMA, weights via set_weights (commit-reveal on testnet).</p></div></div>{img}"""),

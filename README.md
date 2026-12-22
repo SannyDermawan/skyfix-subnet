@@ -244,7 +244,7 @@ tests/       pytest
 
 ## Built during the hackathon
 
-Skyfix was built from scratch for the Bittensor Global Hackathon 2026; the first commit is from 20 December 2026 and the full history is in this repository. The problem was inspired by [Colpero](https://colosseum.com/projects/explore/colpero) (Colosseum Crypto World's Fair); Colpero's code is private and none of it is used here.
+Skyfix was built from scratch for the Bittensor Global Hackathon 2026; the first commit is from 20 December 2026 and the full history is in this repository.
 
 ## License
 

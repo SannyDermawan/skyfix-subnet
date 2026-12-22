@@ -36,6 +36,6 @@ GPS jamming and spoofing are a growing problem for civil drones. Skyfix turns ca
 **Go-to-market (short):**
 GPS interference is rising: GPS signal-loss events on airline flights grew 220% from 2021 to 2024 (IATA flight data, via EASA). Skyfix sells civil drone teams a camera-based position they can trust, starting with agricultural spraying and mapping operators in Indonesia, then inspection, delivery and disaster mapping (no military customers). Products: a localization API and batch georeferencing through a validator gateway that queries the top miners, plus a free open benchmark. Customers pay per photo or a monthly pilot fee; half of gateway revenue buys Skyfix alpha, so miners are paid by real demand beyond emissions. Roadmap: testnet and open benchmark (Jan 2027), 3–5 Indonesian pilots with real flights (Q1), paid gateway beta (Q2), mainnet once there are 3+ independent validators, a real-flight secret set and paying pilots (Q3 2027). Full plan with sources: docs/BUSINESS.md.
 
-**Prior work disclosure:** New project started for this hackathon (Dec 2026). Problem inspired by Colpero (Colosseum Crypto World's Fair); no Colpero code or data used.
+**Prior work disclosure:** New project started for this hackathon (Dec 2026).
 
 **Team:** Sanny Dermawan (solo), Universitas Brawijaya.

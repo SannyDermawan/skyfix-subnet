@@ -108,7 +108,7 @@ Mainnet registration costs TAO and is the owner's decision; we only go when the 
 
 ## 9. Competition and why a subnet wins
 
-- **Single-company visual positioning.** Vermeer raised a $10M Series A in October 2025 for a camera-based positioning system aimed at defence and dual use [7]. Lendurai raised €5.57M in June 2025 for autonomy in GPS-denied environments [8]. Colpero (Colosseum) inspired our problem choice; its code is private and not used here.
+- **Single-company visual positioning.** Vermeer raised a $10M Series A in October 2025 for a camera-based positioning system aimed at defence and dual use [7]. Lendurai raised €5.57M in June 2025 for autonomy in GPS-denied environments [8].
 - **Hardware fixes** (RTK, better inertial sensors, anti-jam antennas) help, but cost more per drone and still fail against strong spoofing or long outages.
 - **Why Skyfix:** a buyer gets whoever is most accurate this week, measured publicly in metres, without betting on one vendor. Checking an answer is cheap, so the competition can run on many models at once. And we focus on civil buyers that defence-first companies do not prioritise.
 

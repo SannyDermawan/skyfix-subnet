@@ -1,5 +1,5 @@
 /* Skyfix navbar: scrolled pill, active-section indicator, mobile sheet.
-   Behaviour adapted from agenteco-multichain's landing Navbar (MIT). Runs after core.js (window.SKY). */
+   Runs after core.js (window.SKY). */
 (function () {
   "use strict";
   const SKY = window.SKY || {};
@@ -15,7 +15,7 @@
   const panel = $("#nbPanel");
   const plist = $("#nbPlist");
   const links = qsa(".nb-link", nb);
-  const OFFSET = 140; // a section counts as current once its top passes this line (agenteco uses 140 too)
+  const OFFSET = 140; // a section counts as current once its top passes this line
   const desktop = matchMedia("(min-width: 1081px)");
 
   // ---------- GitHub + testnet mirrors ----------
